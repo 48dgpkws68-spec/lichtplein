@@ -704,3 +704,13 @@ table.snel td:first-child{width:auto}
 .lps-small{font-size:.8rem;margin:.9rem 0 0}
 @media(max-width:900px){.lps{grid-template-columns:1fr}.lps-sum{position:static}}
 @media(max-width:480px){.lps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 2 dec 2026 blogmotor: kort antwoord en tabellen in kennisartikelen */
+.kort{margin-top:1.2rem;padding:1rem 1.2rem;border:1px solid rgba(61,139,255,.35);border-left:3px solid var(--neon);border-radius:12px;background:var(--neon-soft);max-width:72ch}
+.kort b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--neon2);margin-bottom:.3rem}
+.kort p{margin:0;color:var(--ink);font-size:1.02rem;line-height:1.65}
+.kort a{color:var(--neon2);text-decoration:underline}
+.prose .tbl{overflow-x:auto;margin:1.2rem 0;border:1px solid var(--hair);border-radius:12px}
+.prose .tbl table{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
+.prose .tbl th,.prose .tbl td{padding:.6rem .8rem;text-align:left;border-bottom:1px solid var(--hair);vertical-align:top}
+.prose .tbl th{background:rgba(255,255,255,.04);color:var(--ink);font-weight:600}
+.prose .tbl tr:last-child td{border-bottom:0}
