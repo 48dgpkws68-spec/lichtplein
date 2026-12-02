@@ -4,119 +4,251 @@
 
 ## Kerngegevens
 
-- Uitsluitend zakelijke verkoop, prijzen excl. btw; ongeveer 870 artikelen in 15 productseries uit Europese voorraad.
-- Armaturen binnen 5 werkdagen, masten 3 tot 5 weken; gratis verzending vanaf € 200 excl. btw.
-- CE-gecertificeerd, tot 10 jaar garantie op armaturen; offerte binnen 48 uur, projectprijzen en lichtberekeningen op aanvraag.
+- Uitsluitend zakelijke verkoop, prijzen excl. btw; ruim 1.700 artikelen in ongeveer 150 productfamilies uit Europese voorraad, per stuk te bestellen.
+- Armaturen en schakelmateriaal binnen 5 werkdagen na orderbevestiging; conische aluminium lichtmasten van 4 en 6 meter op voorraad, levering per vrachtwagen op het projectadres.
+- Verzending excl. btw per bestelling: standaardassortiment € 9,50; portiek- en galerijverlichting, mastaansluitkasten en outlet € 25; lichtmasten € 170 (4 m) of € 210 (6 m) per zending van 1 tot 10 masten.
+- CE-gecertificeerd; standaard 5 jaar garantie op armaturen (compacte schijnwerpers 3 jaar, stadionschijnwerpers 7 jaar, sommige paaltoparmaturen 10 jaar). Offerte binnen 48 uur, projectprijs vanaf 100 stuks (masten vanaf 20), lichtberekening € 350 excl. btw.
 - Contact: info@lichtplein.nl.
 
-## Direct te bestellen (prijzen excl. btw)
+<!-- producten:start -->
+## Assortiment en prijzen (excl. btw, per stuk)
 
-Deze artikelen hebben op de productpagina een knop Direct bestellen (afrekenen via Shopify). Overige artikelen, masten op maat en projecten gaan via een offerte. Prijzen per stuk excl. btw, verzending volgens https://lichtplein.nl/voorwaarden/ en gratis vanaf € 200 excl. btw.
+Actuele vanafprijzen per productgroep, automatisch bijgewerkt uit de site. Elke productfamilie heeft een eigen pagina met alle uitvoeringen, specificaties en een knop om direct te bestellen of een offerte te vragen. Verzending standaardassortiment € 9,50 excl. btw per bestelling; tarieven per productsoort op https://lichtplein.nl/faq/.
 
-### Toebehoren (54 artikelen, vanaf € 3,85 tot € 565,00)
-- [Montageclips voor LED paneel, set van 4](https://lichtplein.nl/product/lp-qd312/): € 3,85 excl. btw
-- [Ophangset staalkabel 1,1 m, set van 2](https://lichtplein.nl/product/lp-at115/): € 4,85 excl. btw
-- [Ophangset staalkabel 4 x 1 m voor LED paneel](https://lichtplein.nl/product/lp-qd311/): € 5,05 excl. btw
-- [Afstandsbediening vermogen en kleurtemperatuur (ARENA)](https://lichtplein.nl/product/lp-ar103/): € 8,85 excl. btw
-- en 50 andere artikelen in deze categorie, zie https://lichtplein.nl/assortiment/
+### Downlights (144 artikelen, vanaf € 1,88)
+- [LED-downlight plat, rond of vierkant](https://lichtplein.nl/product/circa-led-downlight-plat-rond-of-vierkant/): vanaf € 3,41 excl. btw, 84 uitvoeringen
+- [LED-downlight inbouw 9 tot 30 W](https://lichtplein.nl/product/circa-led-downlight-inbouw-9-tot-30-w/): vanaf € 7,25 excl. btw, 15 uitvoeringen
+- [LED-downlight inbouw, voordeellijn 5 tot 24 W](https://lichtplein.nl/product/circa-led-downlight-inbouw-voordeellijn-5-tot-24-w/): vanaf € 2,94 excl. btw, 15 uitvoeringen
 
-### Straatarmaturen outlet (9 artikelen, vanaf € 75,00 tot € 150,00)
-- [LED straatarmatuur LSL1 outlet 75 W 4000K](https://lichtplein.nl/product/lp-vi223/): € 75,00 excl. btw
-- [LED straatarmatuur LSL2 outlet 35 W 3000K](https://lichtplein.nl/product/lp-vi224/): € 75,00 excl. btw
-- [Heper D-LIGHT straatarmatuur outlet 3.700 lm 4000K, grijs](https://lichtplein.nl/product/lp-vi227/): € 100,00 excl. btw
-- [Kingfisher Viva-City Pro straatarmatuur outlet 15 W 4000K, antraciet](https://lichtplein.nl/product/lp-vi225/): € 100,00 excl. btw
-- en 5 andere artikelen in deze categorie, zie https://lichtplein.nl/assortiment/
+### UFO hallenlampen (113 artikelen, vanaf € 15,68)
+- [UFO hallenlamp 150 lm/W](https://lichtplein.nl/product/atria-ufo-hallenlamp-150-lm-w/): vanaf € 28,52 excl. btw, 49 uitvoeringen
+- [UFO hallenlamp met vermogensschakelaar, tot 200 lm/W](https://lichtplein.nl/product/atria-ufo-hallenlamp-met-vermogensschakelaar-tot-200-lm-w/): vanaf € 32,13 excl. btw, 47 uitvoeringen
+- [UFO hallenlamp slank, voordeellijn](https://lichtplein.nl/product/atria-ufo-hallenlamp-slank-voordeellijn/): vanaf € 15,68 excl. btw, 9 uitvoeringen
 
-### Schakelaars (8 artikelen, vanaf € 7,45 tot € 20,45)
-- [Sleutelschakelaar, wit](https://lichtplein.nl/product/lp-pr126/): € 7,45 excl. btw
-- [Opbouw beldrukker, wit](https://lichtplein.nl/product/lp-pr156/): € 12,35 excl. btw
-- [Pulsdrukker enkel, wit](https://lichtplein.nl/product/lp-pr104/): € 12,35 excl. btw
-- [Beldrukker IP44, wit](https://lichtplein.nl/product/lp-pr124/): € 16,89 excl. btw
-- en 4 andere artikelen in deze categorie, zie https://lichtplein.nl/assortiment/
+### Backlit LED-panelen (112 artikelen, vanaf € 11,22)
+- [Backlit LED-paneel 150 lm/W](https://lichtplein.nl/product/quadra-backlit-led-paneel-150-lm-w/): vanaf € 11,22 excl. btw, 34 uitvoeringen
+- [Backlit LED-paneel 110 lm/W](https://lichtplein.nl/product/quadra-backlit-led-paneel-110-lm-w/): vanaf € 16,74 excl. btw, 20 uitvoeringen
+- [Backlit LED-paneel 200 lm/W, vermogen schakelbaar](https://lichtplein.nl/product/quadra-backlit-led-paneel-200-lm-w-vermogen-schakelbaar/): vanaf € 20,84 excl. btw, 19 uitvoeringen
 
-### Opbouwframes (7 artikelen, vanaf € 7,35 tot € 18,25)
-- [Opbouwframe 30x30 cm voor edge-lit paneel, wit](https://lichtplein.nl/product/lp-qd310/): € 7,35 excl. btw
-- [Opbouwframe 30x60 cm voor edge-lit paneel, wit](https://lichtplein.nl/product/lp-qd309/): € 8,09 excl. btw
-- [Opbouwframe 60x60 cm voor edge-lit paneel, wit](https://lichtplein.nl/product/lp-qd304/): € 9,25 excl. btw
-- [Opbouwframe 62x62 cm voor edge-lit paneel, wit](https://lichtplein.nl/product/lp-qd305/): € 9,49 excl. btw
-- en 3 andere artikelen in deze categorie, zie https://lichtplein.nl/assortiment/
+### Waterdichte armaturen (108 artikelen, vanaf € 0,23)
+- [Waterdichte LED-armatuur IP65](https://lichtplein.nl/product/trivo-waterdichte-led-armatuur-ip65/): vanaf € 5,78 excl. btw, 86 uitvoeringen
+- [Waterdichte LED-armatuur met sensor of noodunit](https://lichtplein.nl/product/trivo-waterdichte-led-armatuur-met-sensor-of-noodunit/): vanaf € 37,17 excl. btw, 12 uitvoeringen
+- [Waterdichte armatuur voor LED-buizen](https://lichtplein.nl/product/trivo-waterdichte-armatuur-voor-led-buizen/): vanaf € 6,53 excl. btw, 6 uitvoeringen
 
-### Paaltoparmaturen outlet (6 artikelen, vanaf € 100,00 tot € 250,00)
-- [Kingfisher Sloane bolarmatuur outlet 35 W 2.100 lm 4000K](https://lichtplein.nl/product/lp-po205/): € 100,00 excl. btw
-- [Heper KREIS ringarmatuur outlet 2.500 lm 3000K, grijs](https://lichtplein.nl/product/lp-po204/): € 150,00 excl. btw
-- [Kingfisher Auriga 1 paaltoparmatuur outlet 15 W 1.995 lm 4000K, antraciet](https://lichtplein.nl/product/lp-po201/): € 150,00 excl. btw
-- [Kingfisher Auriga 2 paaltoparmatuur outlet 20 W 3.021 lm 4000K, antraciet](https://lichtplein.nl/product/lp-po202/): € 150,00 excl. btw
-- en 2 andere artikelen in deze categorie, zie https://lichtplein.nl/assortiment/
+### T8 LED-buizen (107 artikelen, vanaf € 1,92)
+- [T8 LED-buis aluminium](https://lichtplein.nl/product/tuba-t8-led-buis-aluminium/): vanaf € 5,15 excl. btw, 52 uitvoeringen
+- [T8 LED-buis glas](https://lichtplein.nl/product/tuba-t8-led-buis-glas/): vanaf € 1,92 excl. btw, 23 uitvoeringen
+- [T8 LED-buis kunststof, voordeellijn](https://lichtplein.nl/product/tuba-t8-led-buis-kunststof-voordeellijn/): vanaf € 1,94 excl. btw, 17 uitvoeringen
 
-### Wandarmaturen outlet (6 artikelen, vanaf € 50,00 tot € 75,00)
-- [Heper DOGO wandarmatuur outlet 10 W 550 lm 3000K](https://lichtplein.nl/product/lp-vi233/): € 50,00 excl. btw
-- [Heper TROLA wandarmatuur outlet 10 W 450 lm 4000K, zwart](https://lichtplein.nl/product/lp-vi230/): € 50,00 excl. btw
-- [Kingfisher Quatro wandarmatuur outlet 20 W 1.670 lm 4000K, grijs](https://lichtplein.nl/product/lp-vi234/): € 50,00 excl. btw
-- [Halve wandlantaarn outlet, zwart met opaal glas](https://lichtplein.nl/product/lp-vi220/): € 75,00 excl. btw
-- en 2 andere artikelen in deze categorie, zie https://lichtplein.nl/assortiment/
+### Schakelaars (101 artikelen, vanaf € 10,19)
+- [Enkelpolige schakelaar](https://lichtplein.nl/product/luxa-enkelpolige-schakelaar/): vanaf € 15,85 excl. btw, 5 uitvoeringen
+- [Pulsdrukker enkel](https://lichtplein.nl/product/luxa-pulsdrukker-enkel/): vanaf € 17,49 excl. btw, 5 uitvoeringen
+- [Serieschakelaar (2-voudig)](https://lichtplein.nl/product/luxa-serieschakelaar-2-voudig/): vanaf € 21,35 excl. btw, 5 uitvoeringen
 
-### Wandcontactdozen (4 artikelen, vanaf € 16,19 tot € 46,79)
-- [Wandcontactdoos met randaarde (data), rood](https://lichtplein.nl/product/lp-lu127/): € 16,19 excl. btw
-- [Opbouwcombinatie schakelaar en wandcontactdoos met randaarde, wit](https://lichtplein.nl/product/lp-pr161/): € 25,15 excl. btw
-- [Opbouwcombinatie serieschakelaar en wandcontactdoos met randaarde, wit](https://lichtplein.nl/product/lp-pr162/): € 29,15 excl. btw
-- [Wandcontactdoos met randaarde, wit, set van 5](https://lichtplein.nl/product/lp-pr136/): € 46,79 excl. btw
+### LED-strips laagvolt (78 artikelen, vanaf € 4,67)
+- [LED-strip 12 of 24 V, rol 5 meter](https://lichtplein.nl/product/vena-led-strip-12-of-24-v-rol-5-meter/): vanaf € 4,67 excl. btw, 65 uitvoeringen
+- [COB LED-strip 24 V, rol 5 meter](https://lichtplein.nl/product/vena-cob-led-strip-24-v-rol-5-meter/): vanaf € 5,18 excl. btw, 13 uitvoeringen
 
-### Data en media (4 artikelen, vanaf € 19,45 tot € 32,19)
-- [Luidsprekeraansluiting enkel, wit](https://lichtplein.nl/product/lp-pr145/): € 19,45 excl. btw
-- [Luidsprekeraansluiting dubbel, wit](https://lichtplein.nl/product/lp-pr146/): € 25,89 excl. btw
-- [Kabeldoorvoer audio, zand mat](https://lichtplein.nl/product/lp-lu173/): € 32,19 excl. btw
-- [Luidsprekeraansluiting dubbel, wit mat](https://lichtplein.nl/product/lp-lu137/): € 32,19 excl. btw
+### Edge-lit LED-panelen (65 artikelen, vanaf € 9,06)
+- [Edge-lit LED-paneel ultraplat](https://lichtplein.nl/product/quadra-edge-lit-led-paneel-ultraplat/): vanaf € 9,06 excl. btw, 35 uitvoeringen
+- [Edge-lit LED-paneel 140 lm/W met Philips-driver](https://lichtplein.nl/product/quadra-edge-lit-led-paneel-140-lm-w-met-philips-driver/): vanaf € 29,90 excl. btw, 12 uitvoeringen
+- [Edge-lit LED-paneel 130 lm/W](https://lichtplein.nl/product/quadra-edge-lit-led-paneel-130-lm-w/): vanaf € 25,86 excl. btw, 11 uitvoeringen
 
-### Aluminium lichtmasten conisch (4 artikelen, vanaf € 404,00 tot € 578,00)
-- [Aluminium lichtmast conisch 4 meter, blank](https://lichtplein.nl/product/lp-tu101/): € 404,00 excl. btw
-- [Aluminium lichtmast conisch 4 meter, gepoedercoat RAL 9005 zwart](https://lichtplein.nl/product/lp-tu102/): € 474,00 excl. btw
-- [Aluminium lichtmast conisch 6 meter, blank](https://lichtplein.nl/product/lp-tu103/): € 508,00 excl. btw
-- [Aluminium lichtmast conisch 6 meter, gepoedercoat RAL 9005 zwart](https://lichtplein.nl/product/lp-tu104/): € 578,00 excl. btw
+### Schijnwerpers (63 artikelen, vanaf € 3,63)
+- [LED-schijnwerper IP66, 5 jaar garantie](https://lichtplein.nl/product/flux-led-schijnwerper-ip66-5-jaar-garantie/): vanaf € 36,24 excl. btw, 35 uitvoeringen
+- [LED-schijnwerper slank, 10 tot 200 W](https://lichtplein.nl/product/flux-led-schijnwerper-slank-10-tot-200-w/): vanaf € 3,63 excl. btw, 28 uitvoeringen
 
-### Schijnwerpers outlet (3 artikelen, vanaf € 75,00 tot € 150,00)
-- [Heper PUNTO S spot outlet 400 lm 3000K](https://lichtplein.nl/product/lp-fx202/): € 75,00 excl. btw
-- [Heper PUNTO L schijnwerper outlet 4.000 lm 2200K](https://lichtplein.nl/product/lp-fx201/): € 150,00 excl. btw
-- [Kingfisher Dueventi schijnwerper outlet 54 W 6.150 lm 3000K, zwart](https://lichtplein.nl/product/lp-fx203/): € 150,00 excl. btw
+### Wand- en plafondarmaturen (57 artikelen, vanaf € 91,39)
+- [Horizon Round Plain 353 mm](https://lichtplein.nl/product/asd-horizon-round-plain-353-mm/): vanaf € 161,36 excl. btw, 16 uitvoeringen
+- [Horizon Round Eyelid 353 mm](https://lichtplein.nl/product/asd-horizon-round-eyelid-353-mm/): vanaf € 169,93 excl. btw, 16 uitvoeringen
+- [Horizon Round Louvre 353 mm](https://lichtplein.nl/product/asd-horizon-round-louvre-353-mm/): vanaf € 169,93 excl. btw, 16 uitvoeringen
 
-### Zekeringen en toebehoren (3 artikelen, vanaf € 1,50 tot € 2,50)
-- [ELEQ schroefkop E27/DII porselein](https://lichtplein.nl/product/lp-nx103/): € 1,50 excl. btw
-- [ELEQ zekering E27/DII 6 A](https://lichtplein.nl/product/lp-nx106/): € 1,50 excl. btw
-- [ELEQ aardlitze 300 mm, 6 mm², ringtong M6 en M8](https://lichtplein.nl/product/lp-nx107/): € 2,50 excl. btw
+### Wandcontactdozen (56 artikelen, vanaf € 7,49)
+- [Wandcontactdoos met randaarde](https://lichtplein.nl/product/luxa-wandcontactdoos-met-randaarde/): vanaf € 12,29 excl. btw, 11 uitvoeringen
+- [Wandcontactdoos met randaarde met klapdeksel](https://lichtplein.nl/product/luxa-wandcontactdoos-met-randaarde-met-klapdeksel/): vanaf € 20,19 excl. btw, 5 uitvoeringen
+- [Wandcontactdoos met randaarde](https://lichtplein.nl/product/prima-wandcontactdoos-met-randaarde/): vanaf € 9,69 excl. btw, 5 uitvoeringen
 
-### Opbouwdozen (3 artikelen, € 3,39)
-- [Opbouwdoos 1-voudig, wit](https://lichtplein.nl/product/lp-pr165/): € 3,39 excl. btw
-- [Opbouwdoos, links, wit](https://lichtplein.nl/product/lp-pr164/): € 3,39 excl. btw
-- [Opbouwdoos, rechts, wit](https://lichtplein.nl/product/lp-pr166/): € 3,39 excl. btw
+### Stadionschijnwerpers (49 artikelen, vanaf € 121,20)
+- [Modulaire stadionschijnwerper 250 tot 1500 W](https://lichtplein.nl/product/arena-modulaire-stadionschijnwerper-250-tot-1500-w/): vanaf € 121,20 excl. btw, 48 uitvoeringen
+- [Lens voor stadionschijnwerper, per module](https://lichtplein.nl/product/lp-ar525/): vanaf € 7,25 excl. btw
 
-### Bolders outlet (3 artikelen, € 75,00)
-- [Bolder Geomis outlet 25 W 1.105 lm 4000K](https://lichtplein.nl/product/lp-vi237/): € 75,00 excl. btw
-- [Kingfisher Deco bolder outlet 20 W 4000K, antraciet](https://lichtplein.nl/product/lp-vi235/): € 75,00 excl. btw
-- [Kingfisher Helvellyn bolder outlet 20 W 3000K, roestvast staal](https://lichtplein.nl/product/lp-vi236/): € 75,00 excl. btw
+### Gevelarmaturen (48 artikelen, vanaf € 324,36)
+- [Stealth Elite Flood Beam](https://lichtplein.nl/product/asd-stealth-elite-flood-beam/): vanaf € 444,11 excl. btw, 30 uitvoeringen
+- [ENSO Quart Flood Beam gevelarmatuur](https://lichtplein.nl/product/asd-enso-quart-flood-beam-gevelarmatuur/): vanaf € 324,36 excl. btw, 18 uitvoeringen
 
-### Zone 2/22 lijnarmatuur (2 artikelen, vanaf € 265,00 tot € 349,00)
-- [LED explosieveilige lijnarmatuur 40W 6.400 lm 5000K](https://lichtplein.nl/product/lp-ex105/): € 265,00 excl. btw
-- [LED explosieveilige lijnarmatuur 60W 9.600 lm 5000K](https://lichtplein.nl/product/lp-ex106/): € 349,00 excl. btw
+### Railspots (48 artikelen, vanaf € 14,07)
+- [3-fase LED-railspot COB](https://lichtplein.nl/product/vecta-3-fase-led-railspot-cob/): vanaf € 14,07 excl. btw, 48 uitvoeringen
 
-### Mastaansluitkasten (2 artikelen, € 65,00)
-- [ELEQ LS94 mastaansluitkast voor 1 zekering, fase omschakelbaar](https://lichtplein.nl/product/lp-nx102/): € 65,00 excl. btw
-- [ELEQ LS94 mastaansluitkast voor 2 zekeringen](https://lichtplein.nl/product/lp-nx101/): € 65,00 excl. btw
+### Koppelbare lichtlijnen (47 artikelen, vanaf € 29,33)
+- [Verbindingsstuk voor koppelbare lichtlijn](https://lichtplein.nl/product/linea-verbindingsstuk-voor-koppelbare-lichtlijn/): vanaf € 29,33 excl. btw, 29 uitvoeringen
+- [Koppelbare LED-lichtlijn](https://lichtplein.nl/product/linea-koppelbare-led-lichtlijn/): vanaf € 29,57 excl. btw, 18 uitvoeringen
 
-### Dimmers (2 artikelen, € 83,05)
-- [Draaidimmer 40-400W, wit](https://lichtplein.nl/product/lp-pr128/): € 83,05 excl. btw
-- [Draaidimmer 40-400W, zand](https://lichtplein.nl/product/lp-pr187/): € 83,05 excl. btw
+### Grond- en onderwaterspots (43 artikelen, vanaf € 14,46)
+- [LED-grondspot IP68, 24 V](https://lichtplein.nl/product/horta-led-grondspot-ip68-24-v/): vanaf € 14,46 excl. btw, 23 uitvoeringen
+- [LED-onderwaterspot IP68, 24 V](https://lichtplein.nl/product/horta-led-onderwaterspot-ip68-24-v/): vanaf € 14,75 excl. btw, 20 uitvoeringen
 
-### Lijnarmaturen IP69K (2 artikelen, vanaf € 62,19 tot € 84,05)
-- [LED waterdichte lijnarmatuur IP69K 40W 6.000 lm 4000K](https://lichtplein.nl/product/lp-tr119/): € 62,19 excl. btw
-- [LED waterdichte lijnarmatuur IP69K 60W 9.000 lm 4000K](https://lichtplein.nl/product/lp-tr120/): € 84,05 excl. btw
+### Data en media (40 artikelen, vanaf € 13,45)
+- [Netwerkaansluiting RJ45 CAT6a](https://lichtplein.nl/product/luxa-netwerkaansluiting-rj45-cat6a/): vanaf € 22,85 excl. btw, 5 uitvoeringen
+- [Netwerkaansluiting 2x RJ45 CAT6a](https://lichtplein.nl/product/luxa-netwerkaansluiting-2x-rj45-cat6a/): vanaf € 36,89 excl. btw, 4 uitvoeringen
+- [TV-aansluiting F-connector](https://lichtplein.nl/product/luxa-tv-aansluiting-f-connector/): vanaf € 16,79 excl. btw, 4 uitvoeringen
 
-### Tennisbaanverlichting lineair (1 artikelen, € 235,00)
-- [LED tennisbaanarmatuur lineair 45-75W instelbaar 11.250 lm 5000K](https://lichtplein.nl/product/lp-ar101/): € 235,00 excl. btw
+### Inbouwspots en GU10 (40 artikelen, vanaf € 0,59)
+- [LED-inbouwspot COB 3 tot 7 W](https://lichtplein.nl/product/circa-led-inbouwspot-cob-3-tot-7-w/): vanaf € 4,17 excl. btw, 18 uitvoeringen
+- [GU10 LED-spot](https://lichtplein.nl/product/circa-gu10-led-spot/): vanaf € 0,59 excl. btw, 15 uitvoeringen
+- [Inbouwring voor GU10-spot](https://lichtplein.nl/product/circa-inbouwring-voor-gu10-spot/): vanaf € 1,46 excl. btw, 6 uitvoeringen
 
-### Paaltoparmaturen modern (1 artikelen, € 250,00)
-- [LED paaltoparmatuur ringvorm 48 W 3.360 lm 3000K, RAL 7016 antraciet](https://lichtplein.nl/product/lp-po107/): € 250,00 excl. btw
+### Connectoren (37 artikelen, vanaf € 0,27)
+- [Connectoren voor LED-strip, zakje van 10](https://lichtplein.nl/product/vena-connectoren-voor-led-strip-zakje-van-10/): vanaf € 7,25 excl. btw, 21 uitvoeringen
+- [Aansluitstekker en koppelstuk voor LED-strip 230 V](https://lichtplein.nl/product/vena-aansluitstekker-en-koppelstuk-voor-led-strip-230-v/): vanaf € 0,27 excl. btw, 16 uitvoeringen
 
-### Straatarmaturen compact (1 artikelen, € 250,00)
-- [Micro kofferarmatuur 12 LED 1.500 lm 2200K, grijs](https://lichtplein.nl/product/lp-vi219/): € 250,00 excl. btw
+### Voedingen (30 artikelen, vanaf € 3,42)
+- [Voeding voor LED-strip 12 of 24 V](https://lichtplein.nl/product/vena-voeding-voor-led-strip-12-of-24-v/): vanaf € 3,42 excl. btw, 30 uitvoeringen
+
+### Afdekramen (30 artikelen, vanaf € 1,79)
+- [Afdekraam 1-voudig](https://lichtplein.nl/product/luxa-afdekraam-1-voudig/): vanaf € 3,15 excl. btw, 4 uitvoeringen
+- [Afdekraam 2-voudig](https://lichtplein.nl/product/luxa-afdekraam-2-voudig/): vanaf € 5,29 excl. btw, 4 uitvoeringen
+- [Afdekraam 3-voudig](https://lichtplein.nl/product/luxa-afdekraam-3-voudig/): vanaf € 7,45 excl. btw, 4 uitvoeringen
+
+### Paneeltoebehoren (29 artikelen, vanaf € 5,72)
+- [Opbouwframe voor backlit LED-paneel](https://lichtplein.nl/product/quadra-opbouwframe-voor-backlit-led-paneel/): vanaf € 9,98 excl. btw, 9 uitvoeringen
+- [Opbouwframe voor edge-lit LED-paneel](https://lichtplein.nl/product/quadra-opbouwframe-voor-edge-lit-led-paneel/): vanaf € 5,84 excl. btw, 7 uitvoeringen
+- [4-zone afstandsbediening voor RGB + CCT paneel](https://lichtplein.nl/product/lp-qd709/): vanaf € 14,49 excl. btw
+
+### Straatarmaturen outlet (27 artikelen, vanaf € 34,05)
+- [Straatlamp outlet](https://lichtplein.nl/product/via-straatlamp-outlet/): vanaf € 34,05 excl. btw, 18 uitvoeringen (outlet, op = op)
+- [LED straatarmatuur HLL1 outlet 90 W 5000K, grijs](https://lichtplein.nl/product/lp-vi221/): vanaf € 100,00 excl. btw (outlet, op = op)
+- [LED straatarmatuur HLL2 outlet 60 W 5000K, grijs](https://lichtplein.nl/product/lp-vi222/): vanaf € 100,00 excl. btw (outlet, op = op)
+
+### Drivers (24 artikelen, vanaf € 3,63)
+- [LED-driver voor panelen en downlights](https://lichtplein.nl/product/quadra-led-driver-voor-panelen-en-downlights/): vanaf € 3,63 excl. btw, 24 uitvoeringen
+
+### Speciale LED-panelen (23 artikelen, vanaf € 33,15)
+- [LED-paneel IP65 waterdicht](https://lichtplein.nl/product/quadra-led-paneel-ip65-waterdicht/): vanaf € 48,83 excl. btw, 8 uitvoeringen
+- [LED-paneel RGB + CCT met afstandsbediening](https://lichtplein.nl/product/quadra-led-paneel-rgb-cct-met-afstandsbediening/): vanaf € 50,72 excl. btw, 8 uitvoeringen
+- [LED-paneel met rond of ovaal lichtvlak](https://lichtplein.nl/product/quadra-led-paneel-met-rond-of-ovaal-lichtvlak/): vanaf € 33,15 excl. btw, 6 uitvoeringen
+
+### T5 LED-buizen (23 artikelen, vanaf € 4,98)
+- [T5 LED-buis](https://lichtplein.nl/product/tuba-t5-led-buis/): vanaf € 4,98 excl. btw, 23 uitvoeringen
+
+### Toebehoren (22 artikelen, vanaf € 5,49)
+- [Reflector voor UFO hallenlamp](https://lichtplein.nl/product/atria-reflector-voor-ufo-hallenlamp/): vanaf € 5,49 excl. btw, 15 uitvoeringen
+- [Montagebeugel voor UFO hallenlamp met vermogensschakelaar](https://lichtplein.nl/product/lp-at568/): vanaf € 3,63 excl. btw
+- [Afstandsbediening voor UFO hallenlamp met sensor](https://lichtplein.nl/product/lp-at594/): vanaf € 12,68 excl. btw
+
+### Wandlantaarns (22 artikelen, vanaf € 36,89)
+- [Coach Lantern wandlantaarn](https://lichtplein.nl/product/asd-coach-lantern-wandlantaarn/): vanaf € 36,89 excl. btw, 10 uitvoeringen
+- [Half Lantern halve wandlantaarn](https://lichtplein.nl/product/asd-half-lantern-halve-wandlantaarn/): vanaf € 36,89 excl. btw, 10 uitvoeringen
+- [Grande Lantern wandlantaarn](https://lichtplein.nl/product/asd-grande-lantern-wandlantaarn/): vanaf € 111,86 excl. btw, 2 uitvoeringen
+
+### Filamentlampen (20 artikelen, vanaf € 1,17)
+- [LED-filamentlamp dimbaar](https://lichtplein.nl/product/globa-led-filamentlamp-dimbaar/): vanaf € 1,17 excl. btw, 20 uitvoeringen
+
+### Dimmers (19 artikelen, vanaf € 14,05)
+- [LED-drukdimmer 8-105W](https://lichtplein.nl/product/luxa-led-drukdimmer-8-105w/): vanaf € 185,00 excl. btw, 4 uitvoeringen
+- [LED-draaidimmer 5-200W](https://lichtplein.nl/product/luxa-led-draaidimmer-5-200w/): vanaf € 225,00 excl. btw, 4 uitvoeringen
+- [LED-draaidimmer fase-aan/afsnijding 3-100W](https://lichtplein.nl/product/luxa-led-draaidimmer-fase-aan-afsnijding-3-100w/): vanaf € 179,00 excl. btw, 3 uitvoeringen
+
+### LED-lampen (19 artikelen, vanaf € 0,59)
+- [LED-lamp E27](https://lichtplein.nl/product/globa-led-lamp-e27/): vanaf € 0,59 excl. btw, 19 uitvoeringen
+
+### Straatarmaturen (18 artikelen, vanaf € 39,66)
+- [LED-straatlamp koffermodel 30 tot 200 W](https://lichtplein.nl/product/via-led-straatlamp-koffermodel-30-tot-200-w/): vanaf € 39,66 excl. btw, 18 uitvoeringen
+
+### Rail en verbinders (16 artikelen, vanaf € 0,36)
+- [3-fase spanningsrail en verbinders](https://lichtplein.nl/product/vecta-3-fase-spanningsrail-en-verbinders/): vanaf € 0,36 excl. btw, 16 uitvoeringen
+
+### Panelen met sensor (15 artikelen, vanaf € 29,90)
+- [LED-paneel met bewegingssensor](https://lichtplein.nl/product/quadra-led-paneel-met-bewegingssensor/): vanaf € 29,90 excl. btw, 15 uitvoeringen
+
+### Afwerking (14 artikelen, vanaf € 3,15)
+- [Blindplaat](https://lichtplein.nl/product/luxa-blindplaat/): vanaf € 9,19 excl. btw, 4 uitvoeringen
+- [Kabeldoorvoerplaat](https://lichtplein.nl/product/luxa-kabeldoorvoerplaat/): vanaf € 10,55 excl. btw, 4 uitvoeringen
+- [Tussenraam voor thermostaat](https://lichtplein.nl/product/luxa-tussenraam-voor-thermostaat/): vanaf € 3,15 excl. btw, 4 uitvoeringen
+
+### LED-strips 230 V (13 artikelen, vanaf € 47,25)
+- [LED-strip 230 V IP65, rol 50 meter](https://lichtplein.nl/product/vena-led-strip-230-v-ip65-rol-50-meter/): vanaf € 47,25 excl. btw, 13 uitvoeringen
+
+### Opbouwdozen (12 artikelen, vanaf € 3,39)
+- [Opbouwdoos 1-voudig](https://lichtplein.nl/product/luxa-opbouwdoos-1-voudig/): vanaf € 10,55 excl. btw, 4 uitvoeringen
+- [Opbouwdoos 2-voudig](https://lichtplein.nl/product/luxa-opbouwdoos-2-voudig/): vanaf € 15,35 excl. btw, 4 uitvoeringen
+- [Opbouwdoos, links, wit](https://lichtplein.nl/product/lp-pr164/): vanaf € 3,39 excl. btw
+
+### Buitenlampen (12 artikelen, vanaf € 6,81)
+- [LED-buitenlamp IP66, ovaal of rond](https://lichtplein.nl/product/horta-led-buitenlamp-ip66-ovaal-of-rond/): vanaf € 6,81 excl. btw, 12 uitvoeringen
+
+### Lineaire hallenlampen (10 artikelen, vanaf € 39,41)
+- [Lineaire hallenlamp 50 tot 250 W](https://lichtplein.nl/product/atria-lineaire-hallenlamp-50-tot-250-w/): vanaf € 39,41 excl. btw, 10 uitvoeringen
+
+### Profielen (10 artikelen, vanaf € 3,35)
+- [Aluminium profiel voor LED-strip](https://lichtplein.nl/product/vena-aluminium-profiel-voor-led-strip/): vanaf € 3,35 excl. btw, 10 uitvoeringen
+
+### Wandarmaturen outlet (6 artikelen, vanaf € 50,00)
+- [Halve wandlantaarn outlet, zwart met opaal glas](https://lichtplein.nl/product/lp-vi220/): vanaf € 75,00 excl. btw (outlet, op = op)
+- [Heper TROLA wandarmatuur outlet 10 W 450 lm 4000K, zwart](https://lichtplein.nl/product/lp-vi230/): vanaf € 50,00 excl. btw (outlet, op = op)
+- [Heper VEGA S W Duo wandarmatuur up/down outlet 18 W 2.000 lm 4000K, zwart](https://lichtplein.nl/product/lp-vi231/): vanaf € 75,00 excl. btw (outlet, op = op)
+
+### Paaltoparmaturen outlet (6 artikelen, vanaf € 100,00)
+- [Kingfisher Auriga 1 paaltoparmatuur outlet 15 W 1.995 lm 4000K, antraciet](https://lichtplein.nl/product/lp-po201/): vanaf € 150,00 excl. btw (outlet, op = op)
+- [Kingfisher Auriga 2 paaltoparmatuur outlet 20 W 3.021 lm 4000K, antraciet](https://lichtplein.nl/product/lp-po202/): vanaf € 150,00 excl. btw (outlet, op = op)
+- [Kingfisher Auriga Stirrup beugelarmatuur outlet 60 W 7.950 lm 4000K, antraciet](https://lichtplein.nl/product/lp-po203/): vanaf € 150,00 excl. btw (outlet, op = op)
+
+### Buisarmaturen (6 artikelen, vanaf € 2,30)
+- [Armatuur voor LED-buis T5 of T8](https://lichtplein.nl/product/tuba-armatuur-voor-led-buis-t5-of-t8/): vanaf € 2,30 excl. btw, 6 uitvoeringen
+
+### Aluminium lichtmasten conisch (4 artikelen, vanaf € 404,00)
+- [Aluminium lichtmast conisch 4 meter, blank](https://lichtplein.nl/product/lp-tu101/): vanaf € 404,00 excl. btw
+- [Aluminium lichtmast conisch 4 meter, gepoedercoat RAL 9005 zwart](https://lichtplein.nl/product/lp-tu102/): vanaf € 474,00 excl. btw
+- [Aluminium lichtmast conisch 6 meter, blank](https://lichtplein.nl/product/lp-tu103/): vanaf € 508,00 excl. btw
+
+### Schijnwerpers outlet (3 artikelen, vanaf € 75,00)
+- [Heper PUNTO L schijnwerper outlet 4.000 lm 2200K](https://lichtplein.nl/product/lp-fx201/): vanaf € 150,00 excl. btw (outlet, op = op)
+- [Heper PUNTO S spot outlet 400 lm 3000K](https://lichtplein.nl/product/lp-fx202/): vanaf € 75,00 excl. btw (outlet, op = op)
+- [Kingfisher Dueventi schijnwerper outlet 54 W 6.150 lm 3000K, zwart](https://lichtplein.nl/product/lp-fx203/): vanaf € 150,00 excl. btw (outlet, op = op)
+
+### Bolders outlet (3 artikelen, vanaf € 75,00)
+- [Kingfisher Deco bolder outlet 20 W 4000K, antraciet](https://lichtplein.nl/product/lp-vi235/): vanaf € 75,00 excl. btw (outlet, op = op)
+- [Kingfisher Helvellyn bolder outlet 20 W 3000K, roestvast staal](https://lichtplein.nl/product/lp-vi236/): vanaf € 75,00 excl. btw (outlet, op = op)
+- [Bolder Geomis outlet 25 W 1.105 lm 4000K](https://lichtplein.nl/product/lp-vi237/): vanaf € 75,00 excl. btw (outlet, op = op)
+
+### Paaltoparmaturen modern (3 artikelen, vanaf € 250,00)
+- [Strapitec Diamond paaltoplamp, opale kap](https://lichtplein.nl/product/paaltop-strapitec-diamond-paaltoplamp-opale-kap/): vanaf € 250,00 excl. btw, 2 uitvoeringen
+- [LED paaltoparmatuur ringvorm 48 W 3.360 lm 3000K, RAL 7016 antraciet](https://lichtplein.nl/product/lp-po107/): vanaf € 250,00 excl. btw
+
+### Zekeringen en toebehoren (3 artikelen, vanaf € 1,50)
+- [ELEQ schroefkop E27/DII porselein](https://lichtplein.nl/product/lp-nx103/): vanaf € 1,50 excl. btw
+- [ELEQ zekering E27/DII 6 A](https://lichtplein.nl/product/lp-nx106/): vanaf € 1,50 excl. btw
+- [ELEQ aardlitze 300 mm, 6 mm², ringtong M6 en M8](https://lichtplein.nl/product/lp-nx107/): vanaf € 2,50 excl. btw
+
+### Buisarmaturen IP67 (3 artikelen, prijs op aanvraag)
+- [Buisarmatuur voor stallen](https://lichtplein.nl/product/trivo-buisarmatuur-voor-stallen/): prijs op aanvraag, 3 uitvoeringen
+
+### Mastaansluitkasten (2 artikelen, vanaf € 65,00)
+- [ELEQ LS94 mastaansluitkast voor 2 zekeringen](https://lichtplein.nl/product/lp-nx101/): vanaf € 65,00 excl. btw
+- [ELEQ LS94 mastaansluitkast voor 1 zekering, fase omschakelbaar](https://lichtplein.nl/product/lp-nx102/): vanaf € 65,00 excl. btw
+
+### Paaltoparmaturen rond (2 artikelen, vanaf € 9,56)
+- [Ronde paaltoplamp 60W 9.000 lm 4000K](https://lichtplein.nl/product/lp-po501/): vanaf € 144,90 excl. btw
+- [Verloopstuk 76 naar 60 mm voor paaltoplamp](https://lichtplein.nl/product/lp-po502/): vanaf € 9,56 excl. btw
+
+### Straatarmaturen 25-50W (2 artikelen, prijs op aanvraag)
+- [Strapitec Emerald kofferarmatuur, 4 en 6 meter mast](https://lichtplein.nl/product/via-strapitec-emerald-kofferarmatuur-4-en-6-meter-mast/): prijs op aanvraag, 2 uitvoeringen
+
+### Straatarmaturen compact (1 artikelen, vanaf € 250,00)
+- [Micro kofferarmatuur 12 LED 1.500 lm 2200K, grijs](https://lichtplein.nl/product/lp-vi219/): vanaf € 250,00 excl. btw
+
+### Laadlantaarns (1 artikelen, prijs op aanvraag)
+- [CityCharger laadlantaarn 2x 11 kW, EV-laadpunt in aluminium lichtmast](https://lichtplein.nl/product/lp-ci101/): prijs op aanvraag
+
+### Lichtmasten (1 artikelen, vanaf € 449,00)
+- [Aluminium lichtmast 3 meter, blank](https://lichtplein.nl/product/lp-ci107/): vanaf € 449,00 excl. btw
+
+### Solar lichtmasten (1 artikelen, prijs op aanvraag)
+- [Solar lichtmast, autonome verlichting op zonne-energie](https://lichtplein.nl/product/lp-ci104/): prijs op aanvraag
+
+### Luifelarmaturen (1 artikelen, vanaf € 127,70)
+- [LED-luifelarmatuur 200W 34.000 lm 4000K 0-10V dimbaar](https://lichtplein.nl/product/lp-fx564/): vanaf € 127,70 excl. btw
+
+<!-- producten:end -->
 
 ## Offerte en advies
 
@@ -142,10 +274,9 @@ Deze artikelen hebben op de productpagina een knop Direct bestellen (afrekenen v
 - [Bedrijfsterrein en parkeerterrein](https://lichtplein.nl/toepassing/bedrijfsterrein-en-parkeerterrein/): Schijnwerpers van 30 tot 400 W voor gevels en terreinen, straatarmaturen op 6 meter masten voor parkeerterreinen, met 10 kV overspanningsbeveiliging.
 - [Sportveld, tennis en padel: optieken zonder strooilicht](https://lichtplein.nl/toepassing/sportveld/): Schijnwerpers met speciale optieken voor tennis en padel, lineaire hekarmaturen en stadionschijnwerpers tot 1.500 W. Gelijkmatig licht zonder hinder voor…
 - [Stal en voedingsindustrie: IP67 en IP69K, hogedrukbestendig](https://lichtplein.nl/toepassing/stal-en-voedingsindustrie/): Buisarmaturen en lijnarmaturen die tegen ammoniak, hogedrukreiniging en chemicaliën kunnen. Dimbaar voor lichtprogramma's in pluimvee- en veestallen.
-- [Explosiegevaarlijke zones: ATEX zone 1, 2, 21 en 22](https://lichtplein.nl/toepassing/explosiegevaarlijke-zones/): Gecertificeerde high bays, lijnarmaturen en schijnwerpers voor chemie, olie en gas, graanverwerking en lakstraten, inclusief aansluitdozen en wartels.
 - [Woningbouw en hotel: schakelmateriaal per 10 stuks](https://lichtplein.nl/toepassing/woningbouw-en-hotel/): Premium schakelmateriaal met veerklem en strakke ramen voor hotels en kantoren, of de scherp geprijsde standaardlijn voor woningbouw en renovatie.
 - [Laadpunten en solar: laadlantaarn en solar masten](https://lichtplein.nl/toepassing/laadpunten-en-solar/): De CityCharger laadlantaarn met twee laadpunten in de lichtmast en solar lichtmasten voor locaties zonder netaansluiting.
-- [Kennisbank LED-verlichting en lichtmasten](https://lichtplein.nl/kennis/): Kennisbank voor installateurs en inkopers: 73 artikelen over LED-verlichting, lichtmasten, normen, storingen, rekenvoorbeelden en projecten.
+- [Kennisbank LED-verlichting en lichtmasten](https://lichtplein.nl/kennis/): Kennisbank voor installateurs en inkopers: ruim 70 artikelen over LED-verlichting, lichtmasten, normen, storingen, rekenvoorbeelden en projecten.
 - [Bewegingsmelder of schemerschakelaar voor buitenverlichting](https://lichtplein.nl/kennis/bewegingsmelder-en-schemerschakelaar-buitenverlichting-winter/): In december is het buiten zestien uur per dag donker. Brandt de terreinverlichting dan de hele nacht, of alleen als er iemand loopt? Zo kiest u tussen…
 - [Kerstverlichting aan gevel en terrein](https://lichtplein.nl/kennis/kerstverlichting-gevel-en-terrein-aansluiten/): In november hangen bedrijven, winkeliers en gemeenten de feestverlichting op. Waar komt de stroom vandaan, hoe gaat het licht vanzelf aan en uit en welke…
 - [LED-verlichting nog dit jaar: KIA, EIA en planning](https://lichtplein.nl/kennis/led-investeren-voor-jaareinde-kia-eia/): Veel bedrijven vervangen hun verlichting in de laatste maanden van het jaar. Wat de kleinschaligheidsinvesteringsaftrek en de energie-investeringsaftrek…
@@ -160,5 +291,83 @@ Deze artikelen hebben op de productpagina een knop Direct bestellen (afrekenen v
 - [Contact en advies](https://lichtplein.nl/contact/): Contact met Lichtplein: vragen over een armatuur, lichtmast, projectprijs of levertijd. Mail of gebruik het formulier, wij reageren binnen één werkdag.
 - [Lichtberekening voor uw project](https://lichtplein.nl/lichtplan/): Wij maken een lichtberekening voor € 350 excl. btw. U levert een tekening, een Google Maps-foto of het adres van de projectlocatie aan, wij rekenen de…
 - [Veelgestelde vragen over bestellen](https://lichtplein.nl/faq/): Veelgestelde vragen over zakelijk bestellen bij Lichtplein: levertijden, verzendkosten, projectprijzen, garantie en bestellen op factuur met een zakelijk…
+
+
+<!-- blogmotor:start -->
+## Kennisbank (72 artikelen, ook in het Engels onder /en/kennis/ en Duits onder /de/kennis/)
+
+- [Bewegingsmelder of schemerschakelaar voor buitenverlichting in de winter](https://lichtplein.nl/kennis/bewegingsmelder-en-schemerschakelaar-buitenverlichting-winter/): In december is het buiten zestien uur per dag donker. Brandt de terreinverlichting dan de hele nacht, of alleen als er iemand loopt? Zo kiest u tussen schemerschakelaar, tijdklok en bewegingsmelder, met een rekensom voor de stroom.
+- [Kerstverlichting aan gevel en terrein: stroom, schakeling en IP-klasse](https://lichtplein.nl/kennis/kerstverlichting-gevel-en-terrein-aansluiten/): In november hangen bedrijven, winkeliers en gemeenten de feestverlichting op. Waar komt de stroom vandaan, hoe gaat het licht vanzelf aan en uit en welke wandcontactdozen en schijnwerpers horen buiten? Een checklist voor installateurs.
+- [LED-verlichting nog dit jaar: KIA, EIA en planning voor de jaarwisseling](https://lichtplein.nl/kennis/led-investeren-voor-jaareinde-kia-eia/): Veel bedrijven vervangen hun verlichting in de laatste maanden van het jaar. Wat de kleinschaligheidsinvesteringsaftrek en de energie-investeringsaftrek kunnen betekenen, waar u op moet letten en hoe u zorgt dat de armaturen op tijd binnen zijn.
+- [Terreinverlichting voor de donkere maanden: checklist voor bedrijfsterrein en parkeerplaats](https://lichtplein.nl/kennis/terreinverlichting-donkere-maanden/): Met de wintertijd is het om half vijf donker en gaat het eerste en laatste uur van de werkdag in het donker. Zo controleert u nu uw buitenverlichting, vult u gaten in het licht en heeft u de armaturen binnen voordat de kortste dagen beginnen.
+- [Nieuw: conische aluminium lichtmasten uit voorraad](https://lichtplein.nl/kennis/nieuw-stalen-en-aluminium-masten-uit-voorraad/): Lichtplein heeft conische aluminium lichtmasten van 4 en 6 meter op voorraad, blank of gepoedercoat in RAL 9005, vanaf 404 euro per stuk. Passend bij onze koffer- en paaltoparmaturen, geleverd per vrachtwagen vanaf 170 euro per zending.
+- [Rekenvoorbeeld: magazijn van 4.000 m² van TL naar LED high bay](https://lichtplein.nl/kennis/rekenvoorbeeld-magazijn-4000-m2-van-tl-naar-led/): Een fictieve hal van 80 bij 50 meter, 10 meter hoog, 200 lux gewenst. We rekenen stap voor stap uit hoeveel UFO high bays van 150 W er nodig zijn, wat dat per jaar aan kWh scheelt ten opzichte van TL en wat sensoren daar nog bovenop doen.
+- [UFO of lineaire high bay: welke kiest u voor magazijn of hal](https://lichtplein.nl/kennis/ufo-of-lineaire-high-bay/): Een high bay is er als ronde UFO en als lineaire armatuur boven het gangpad. Welke u kiest hangt af van montagehoogte, stellingen en het werk in de hal. Dit artikel geeft de keuzeregels en een rekenvoorbeeld voor het aantal armaturen.
+- [3000K, 4000K of 5000K: kleurtemperatuur kiezen per toepassing](https://lichtplein.nl/kennis/kleurtemperatuur-3000k-4000k-5000k/): Kelvin bepaalt of licht warm, neutraal of koel oogt en daarmee of een straat prettig voelt en een magazijn goed werkt. Per toepassing zetten wij op een rij welke kleurtemperatuur de juiste keuze is.
+- [LED flikkert of knippert: oorzaken en oplossingen](https://lichtplein.nl/kennis/led-flikkert-of-knippert/): Een flikkerende LED-armatuur is bijna altijd terug te voeren op de driver, de dimmer of de installatie. Zo vindt u de oorzaak in een paar stappen en weet u wanneer repareren loont en wanneer vervangen slimmer is.
+- [IP- en IK-klassen uitgelegd: IP65, IP66, IP67, IP69K, IK08 en IK10](https://lichtplein.nl/kennis/ip-en-ik-klassen-uitgelegd/): De IP-klasse zegt hoe goed een armatuur bestand is tegen stof en water, de IK-klasse hoeveel slagenergie de behuizing verdraagt. Lees wat de cijfers betekenen, welke klasse u in welke ruimte nodig hebt en welke series uit ons assortiment daarbij passen.
+- [Rekenvoorbeeld: parkeerterrein met 12 masten van 6 meter](https://lichtplein.nl/kennis/rekenvoorbeeld-parkeerterrein-12-masten/): Een fictief parkeerterrein van 100 bij 60 meter moet 20 lux krijgen met twaalf stalen masten van 6 meter. Wij rekenen stap voor stap uit hoeveel licht nodig is, welke VIA straatarmaturen passen en wat de complete stuklijst indicatief kost.
+- [Verbod op TL-buizen: wat het betekent voor vervanging](https://lichtplein.nl/kennis/verbod-op-tl-buizen-wat-nu/): Sinds 2023 mogen de meeste T5- en T8-fluorescentiebuizen niet meer nieuw in de EU op de markt komen. Bestaande installaties mogen blijven branden, maar vervanging vraagt om een plan. Dit zijn de opties voor installateurs.
+- [Te weinig licht in het magazijn: diagnose en oplossing](https://lichtplein.nl/kennis/te-weinig-licht-in-het-magazijn/): Klachten over een donker magazijn hebben bijna altijd een van vier oorzaken: veroudering, vervuiling, verkeerde optiek boven de stellingen of simpelweg te weinig lichtstroom. Dit artikel laat zien hoe u met een luxmeter de oorzaak vindt en wat de oplossing is.
+- [UGR: verblinding in hallen en kantoren en waarom UGR<21 telt](https://lichtplein.nl/kennis/ugr-verblinding-hallen-kantoren/): De Unified Glare Rating vangt in één getal hoeveel verblinding een verlichtingsinstallatie op de werkplek geeft. Dit artikel legt uit welke UGR-grens waar geldt, waarom een UFO high bay in een lage hal vaak te fel is en hoe u met LED-panelen, lichtlijnen, montagehoogte en optiek onder UGR 19 of 22 blijft.
+- [Lumen, lux en watt: het verschil en hoe u ermee rekent](https://lichtplein.nl/kennis/lumen-lux-watt-verschil/): Watt zegt wat een armatuur verbruikt, lumen wat hij geeft en lux wat er op het werkvlak aankomt. Zo rekent u van de ene eenheid naar de andere en kiest u het juiste vermogen per toepassing.
+- [Nieuw: mastaansluitkasten, zekeringen en aardlitzes in de serie NEXUS](https://lichtplein.nl/kennis/nieuw-mastaansluitkasten-en-toebehoren/): Lichtplein levert nu ook wat achter het deurluik van een lichtmast hoort: mastaansluitkasten LS94 volgens de Nederlandse standaard, voor één of twee zekeringen, porseleinen schroefkoppen, smeltpatronen van 2, 4 en 6 A en aardlitzes. Zo past een mast compleet in één offerte.
+- [Rekenvoorbeeld: parkeergarage met lijnarmaturen en sensoren](https://lichtplein.nl/kennis/rekenvoorbeeld-parkeergarage-lijnarmaturen/): Een fictieve parkeergarage van 3.000 m² op twee lagen, verlicht met doorlusbare lijnarmaturen van 36 W met DALI, bewegingssensoren en nachtstand. Zo komt u aan de aantallen, het luxniveau en de besparing ten opzichte van continu branden.
+- [Condens in buitenarmaturen: oorzaken en voorkomen](https://lichtplein.nl/kennis/condens-in-buitenarmaturen/): Een beslagen lens na een koude nacht is meestal geen lekkage maar het gevolg van temperatuurwisselingen. Zo herkent u het verschil en zo voorkomt u met pakking, wartel, ademventiel en een goede montage dat vocht in schijnwerpers en straatarmaturen blijft hangen.
+- [DALI, 1-10V, 0-10V of dipswitch: welke regeling past bij uw project](https://lichtplein.nl/kennis/dali-1-10v-of-dipswitch/): Dipswitch, 1-10V, 0-10V, DALI-2 of D4i: elk regelsysteem vraagt zijn eigen bekabeling en past bij een ander soort project. Zo kiest u de juiste regeling voor hal, parkeergarage of straat.
+- [De norm voor kantoorverlichting: wat EN 12464-1 vraagt](https://lichtplein.nl/kennis/norm-kantoorverlichting-en-12464-1/): De huidige versie van EN 12464-1 vraagt meer dan 500 lux op het bureau. Ook wanden, plafond, cilindrische verlichtingssterkte, flikkering en het niet-visuele effect van licht tellen mee. Dit betekent het voor uw kantoor- en hallenprojecten.
+- [Rekenvoorbeeld: kantoorvloer van 600 m² met lichtlijnen](https://lichtplein.nl/kennis/rekenvoorbeeld-kantoor-lichtlijnen/): Een open kantoor van 30 bij 20 meter, 500 lux op het bureau en UGR 19: hoeveel lichtlijnen heeft u nodig, in welk patroon en met welke modulelengte? Een fictief maar realistisch rekenvoorbeeld met de koppelbare lichtlijnen van LINEA.
+- [Welke masthoogte: 3, 4 of 6 meter voor straat, terrein en fietspad](https://lichtplein.nl/kennis/welke-masthoogte-3-4-6-meter/): De lichtpunthoogte bepaalt hoeveel masten u nodig heeft, welk armatuurvermogen past en hoe gelijkmatig het licht wordt. Zo kiest u tussen 3, 4 en 6 meter.
+- [Armaturen uitgevallen na onweer: overspanning herkennen](https://lichtplein.nl/kennis/armaturen-uitgevallen-na-onweer/): Drie masten donker na een onweersnacht, maar de zekeringen zijn heel. Zo herkent u overspanningsschade, zo vervangt u SPD en driver en zo regelt u garantie, verzekering en preventie.
+- [Stalen of aluminium lichtmast: de verschillen](https://lichtplein.nl/kennis/stalen-of-aluminium-lichtmast/): Staal of aluminium voor uw lichtmasten? Wij zetten gewicht, prijs, corrosie, onderhoud, aanrijdgedrag, recycling en levertijd naast elkaar, zodat u per project de juiste mast kiest.
+- [Nieuw: lichtberekening voor 350 euro](https://lichtplein.nl/kennis/nieuw-lichtberekening-voor-350-euro/): Lichtplein maakt nu een lichtberekening voor een vaste prijs van 350 euro excl. btw. U levert een tekening, een Google Maps-foto of alleen het adres aan en ontvangt doorgaans binnen enkele werkdagen een voorstel met armaturen, masten, aantallen en prijzen.
+- [Rekenvoorbeeld: twee padelbanen verlichten op 300 lux](https://lichtplein.nl/kennis/rekenvoorbeeld-twee-padelbanen/): Twee padelbanen naast elkaar, klasse II met 300 lux, LED-schijnwerpers van 150 en 200 W op het hekwerk of op masten van 6 meter. Van lux naar lumen, aantal armaturen, groepen en strooilicht, stap voor stap doorgerekend.
+- [Thermisch verzinkt of gepoedercoat: de afwerking van lichtmasten](https://lichtplein.nl/kennis/verzinkt-of-gepoedercoat-mast/): Een stalen lichtmast staat tientallen jaren buiten en de afwerking bepaalt of hij dat zonder roest haalt. Wat thermisch verzinken volgens EN ISO 1461 doet, wanneer een duplex-systeem met poedercoating in RAL 9005 de meerprijs waard is en hoe u de maaiveldzone beschermt.
+- [Klachten over verblinding op kantoor: oorzaken en oplossingen](https://lichtplein.nl/kennis/klachten-over-verblinding-op-kantoor/): Medewerkers die hun beeldscherm kantelen, armaturen afplakken of aan het eind van de dag hoofdpijn hebben: verblinding is een van de meest gehoorde klachten na een nieuwe kantoorverlichting. Zo vindt u de oorzaak en zo lost u het op met verblindingsarme armaturen zoals LED-panelen met UGR<19, een lichte omgeving en de juiste opstelling.
+- [Mastaansluitkast en zekeringen: wat een lichtmast nodig heeft](https://lichtplein.nl/kennis/mastaansluitkast-en-zekeringen/): Elke lichtmast heeft achter het deurluik een aansluitkast nodig waarin de grondkabel wordt doorgelust en het armatuur zijn eigen zekering krijgt. Dit doet de Nederlandse standaardkast LS94, zo kiest u tussen één of twee zekeringen en dit bestelt u per mast.
+- [Rekenvoorbeeld: pluimveestal van 2.000 m² met dimbare buisarmaturen](https://lichtplein.nl/kennis/rekenvoorbeeld-pluimveestal-buisarmaturen/): Hoeveel dimbare buisarmaturen heeft een vleeskuikenstal van 100 bij 20 meter nodig, hoe verdeelt u ze over rijen en hoe stuurt u het lichtprogramma aan? Een fictief rekenvoorbeeld met 90 W buisarmaturen in IP67 en IK10 uit de serie TRIVO, inclusief de reiniging van de stal.
+- [Wanneer is een solar lichtmast de beste keuze](https://lichtplein.nl/kennis/wanneer-solar-lichtmast/): Een solar lichtmast heeft geen kabel en geen netaansluiting nodig. Wij leggen uit wanneer dat loont, hoe de accu de winter doorkomt en welke terreinen zich ervoor lenen.
+- [Zhaga en D4i: de standaard voor slimme straatverlichting](https://lichtplein.nl/kennis/zhaga-en-d4i-slimme-straatverlichting/): Steeds meer gemeenten schrijven Zhaga-D4i voor bij nieuwe straatverlichting. Wat de aansluiting en de certificering inhouden, wat een node op het armatuur oplevert en hoe u bij Lichtplein een uitvoering met Zhaga-D4i aanvraagt.
+- [Laden vanuit de lichtmast: hoe een laadlantaarn werkt](https://lichtplein.nl/kennis/laden-vanuit-de-lichtmast/): Een laadlantaarn combineert openbare verlichting met twee EV-laadpunten in één aluminium mast. Wij leggen uit hoe de CityCharger werkt, wat OCPP en loadbalancing doen en waar de mast het beste past.
+- [Lichthinder voor omwonenden bij terreinverlichting: zo voorkomt u klachten](https://lichtplein.nl/kennis/lichthinder-voor-omwonenden/): Een goed verlicht terrein is geen reden voor een klacht van de buren, een slecht gerichte schijnwerper wel. Zo kiest u optiek, afscherming, kleurtemperatuur en nachtverlaging zodat het licht op het terrein blijft en de slaapkamer ernaast donker.
+- [Vandalisme en stootschade aan buitenverlichting: zo beperkt u de schade](https://lichtplein.nl/kennis/vandalisme-en-stootschade-buitenverlichting/): Ingegooide armaturen, aangereden masten en opengebroken mastluiken kosten meer dan het product zelf. Lees welke IK-klasse, montagehoogte, materialen en mastsluiting de schade beperken en hoe u de vervangingskosten laag houdt.
+- [Wat heeft u nodig voor een lichtberekening](https://lichtplein.nl/kennis/wat-heeft-u-nodig-voor-een-lichtberekening/): Een lichtberekening voorkomt dat u te veel of te weinig armaturen bestelt. Dit zijn de gegevens die wij van u nodig hebben, wat u terugkrijgt en hoe Lichtplein de berekening voor 350 euro excl. btw aanbiedt.
+- [Ecodesign en energielabel voor lichtbronnen: dit betekent het voor LED-armaturen](https://lichtplein.nl/kennis/ecodesign-en-energielabel-lichtbronnen/): Sinds september 2021 gelden in de EU nieuwe ecodesign-eisen voor lichtbronnen en losse voorschakelapparatuur, met een energielabel van A tot G. Wat de regels inhouden, waarom armaturen zelf geen label meer dragen en waar u als installateur op let.
+- [Paaltoparmatuur of straatarmatuur: verschil en toepassing](https://lichtplein.nl/kennis/paaltoparmatuur-of-straatarmatuur/): Een paaltoparmatuur staat op de masttop en verlicht rondom, een straatarmatuur hangt op een uithouder of kantelbaar op de mast en stuurt het licht langs de weg. Zo kiest u het juiste type, de juiste masthoogte en de juiste lichtverdeling voor uw project.
+- [Lichtverdeling type II en type III: optieken voor straatverlichting](https://lichtplein.nl/kennis/optieken-straatverlichting-type-ii-iii/): De optiek bepaalt of het licht op het fietspad, over de hele rijweg of in de tuin van de buren valt. Zo leest u de IES-typen en kiest u de verdeling die bij masthoogte en wegbreedte past.
+- [Roest aan de mastvoet: oorzaken en preventie](https://lichtplein.nl/kennis/roest-aan-de-mastvoet/): Roest op een lichtmast begint bijna altijd vlak boven het maaiveld. Waarom juist daar, hoe u het bij nieuwe masten voorkomt en wat u doet met masten die al zijn aangetast.
+- [Stalverlichting voor pluimvee en vee: eisen aan armaturen](https://lichtplein.nl/kennis/stalverlichting-pluimvee-en-vee/): Ammoniak, vocht en hogedrukreinigers maken een stal tot een van de zwaarste omgevingen voor een armatuur. Lees welke IP-klasse, lichtsterkte, dimming en kleurtemperatuur pluimvee, varkens en melkvee nodig hebben en hoe u dat oplost met lijnarmaturen uit de serie TRIVO.
+- [Dimmen werkt niet: DALI, 1-10 V en bedrading controleren](https://lichtplein.nl/kennis/dimmen-werkt-niet/): Brandt de armatuur wel, maar reageert hij niet op de dimmer? Dan zit de fout bijna altijd in de stuurlijn, de adressering of een dimmer die niet bij de driver past. Met dit stappenplan vindt u de oorzaak zonder armaturen los te halen.
+- [Verlichting van parkeergarages: lijnarmaturen, sensoren en normen](https://lichtplein.nl/kennis/verlichting-parkeergarage/): Een parkeergarage brandt 24 uur per dag en is vochtig, koud en vol strooizout. Zo kiest u het juiste luxniveau, de juiste IP-klasse en een sensorschakeling die de energierekening fors verlaagt en zo monteert u de lijnarmaturen snel en doorlusbaar.
+- [EN 40: waar een lichtmast aan moet voldoen](https://lichtplein.nl/kennis/en-40-waar-een-lichtmast-aan-moet-voldoen/): Een lichtmast is een bouwproduct en valt onder de Europese normreeks EN 40. Wat die norm regelt voor ontwerp, windbelasting, staal en aluminium en welke documenten u als installateur bij een levering mag verwachten.
+- [Tennis en padel verlichten: lux, masten en strooilicht](https://lichtplein.nl/kennis/tennis-en-padel-verlichten/): Hoeveel lux heeft een tennisbaan of padelbaan nodig, hoeveel masten zet u neer en hoe houdt u het licht bij de buren weg? Een praktische keuzehulp voor installateurs.
+- [Kleurverschil tussen armaturen: binning en kleurtemperatuur](https://lichtplein.nl/kennis/kleurverschil-tussen-armaturen/): Twee armaturen van 4000K uit twee leveringen en toch ziet u in de lichtlijn een warmer en een koeler vlak. Hier leest u waar dat verschil vandaan komt, wat binning en MacAdam-ellipsen betekenen en hoe u het bij nabestellingen voorkomt.
+- [Veerklem of schroefklem bij schakelmateriaal: wat kiest u](https://lichtplein.nl/kennis/veerklem-of-schroefklem/): Een schakelaar of wandcontactdoos sluit u aan met een veerklem of met een schroefklem. Dat verschil bepaalt hoe snel u monteert, welk draad u kwijt kunt en hoe de verbinding zich over de jaren houdt. Hier leest u de voor- en nadelen en welke Lichtplein-serie welk systeem heeft.
+- [Welk schakelmateriaal kiest u voor woningbouw, hotel en kantoor](https://lichtplein.nl/kennis/schakelmateriaal-kiezen-woning-hotel-kantoor/): Een schakelaar valt pas op als de afwerking niet klopt. Zo kiest u tussen basis en premium schakelmateriaal, welke kleur bij welk project past en hoe u hotelkaartschakelaars en USB-wandcontactdozen slim meeneemt in uw tellijst.
+- [Inbouwdozen en afdekramen: Europese maatvoering en diepte](https://lichtplein.nl/kennis/inbouwdozen-en-afdekramen-maatvoering/): Schroefafstand 60 mm, dieptes 47 en 63 mm en hart-op-hart 71 mm bij meervoudige ramen: deze maten bepalen of schakelmateriaal straks vlak en recht in de wand zit. Met de fouten die op de bouw het vaakst voorkomen.
+- [Besparen met sensoren en daglichtregeling in hallen](https://lichtplein.nl/kennis/besparen-met-sensoren-in-hallen/): In de meeste hallen brandt het licht op vol vermogen terwijl er in het gangpad niemand staat. Met bewegingssensoren, daglichtregeling en een goede zonering kunt u een groot deel van dat verbruik besparen; in het rekenvoorbeeld in dit artikel komt dat uit op ruim de helft.
+- [Gemeenten en laadinfrastructuur: de lichtmast als laadpunt](https://lichtplein.nl/kennis/gemeenten-en-laadpunten-in-de-lichtmast/): Steeds meer bewoners zonder eigen oprit vragen een publiek laadpunt aan, terwijl de stoep al vol staat. Gemeenten kijken daarom naar de laadlantaarn: verlichting en twee laadpunten in één mast. Dit zijn de ontwikkelingen en de aandachtspunten.
+- [Overspanningsbeveiliging in buitenverlichting: waarom 10 kV](https://lichtplein.nl/kennis/overspanningsbeveiliging-10-kv/): Een LED-driver verdraagt veel, maar geen spanningspiek van enkele kilovolt. Zo ontstaan die pieken op masten en terreinen, zo werkt de SPD in het armatuur en daarom is 10 kV de juiste klasse voor straatverlichting.
+- [Kantoorverlichting: lux, UGR en lichtlijnen volgens de norm](https://lichtplein.nl/kennis/kantoorverlichting-lux-ugr-lichtlijnen/): 500 lux op het bureau, UGR 19 en een gelijkmatigheid van 0,60: dat vraagt de norm voor kantoorwerk. Zo vertaalt u die eisen naar lichtlijnen, de keuze tussen pendel en opbouw en de juiste modulelengte.
+- [Schijnwerpers voor terrein en gevel: vermogen, optiek en montage](https://lichtplein.nl/kennis/schijnwerper-kiezen-terrein-en-gevel/): Welk vermogen hoort bij welke montagehoogte, wanneer kiest u een asymmetrische optiek en hoe houdt u het licht bij de buren en van het water weg? Een praktische keuzehulp voor installateurs.
+- [Levensduur van LED: L70, L80 en L90 uitgelegd](https://lichtplein.nl/kennis/led-levensduur-l70-l80-l90/): Een LED gaat zelden kapot, hij wordt langzaam zwakker. L70, L80 en L90 zeggen hoeveel licht er na een opgegeven aantal uren nog over is. Zo leest u die waarden, zo komen fabrikanten aan 50.000 of 100.000 uur en zo plant u de vervanging.
+- [CE, RoHS en garantie: wat een installateur controleert](https://lichtplein.nl/kennis/ce-rohs-en-garantie-controleren/): CE-markering is een verklaring van de fabrikant, geen keurmerk. Lees wat u bij levering controleert, wat RoHS precies beperkt, welke garantie u krijgt op armaturen en schakelmateriaal en hoe een claim bij Lichtplein verloopt.
+- [Delfshaven, Rotterdam: klassieke lantaarns naar LED zonder vervanging](https://lichtplein.nl/kennis/delfshaven-rotterdam-klassieke-lantaarns-led/): In het historische Delfshaven zijn de klassieke gemeentelantaarns omgebouwd naar LED met een ombouwset: zelfde armatuur, zelfde straatbeeld, een fractie van het verbruik. Wat een refit inhoudt, waar u op let en wanneer vervangen toch beter is.
+- [Residence Rhenen, Elst: paaltopverlichting in een bosrijke omgeving](https://lichtplein.nl/kennis/residence-rhenen-elst-paaltopverlichting-bosrijk/): Op een woonpark tussen de bomen bij Elst (Utrecht) zorgen twee paaltopmodellen op lage masten voor sfeer en veiligheid tegelijk. Wat dit project leert en hoe u hetzelfde resultaat bereikt met Paaltop, CIVIS en TURRIS.
+- [Notweg, Amsterdam Osdorp: straatarmatuur met twee lichtbronnen](https://lichtplein.nl/kennis/notweg-amsterdam-straatverlichting-twee-lichtbronnen/): Aan de Notweg in Amsterdam Osdorp kreeg een wijkweg armaturen met twee naast elkaar geplaatste lichtbronnen, elk met een eigen lichtverdeling en lumenopbrengst. Wat dat oplevert voor de gelijkmatigheid en hoe u hetzelfde principe toepast met de serie VIA.
+- [Schoterlandseweg, Heerenveen: eigentijds design met warm licht](https://lichtplein.nl/kennis/schoterlandseweg-heerenveen-eigentijds-design/): Langs de Schoterlandseweg in de gemeente Heerenveen kreeg een doorgaande dorpsweg nieuwe straatverlichting met een strak, geometrisch armatuur en warm wit licht. Wat lichtontwerpers bij zo'n weg vragen en hoe u hetzelfde beeld maakt met de series VIA en Paaltop.
+- [Stationsweg, Drachten: robuuste verlichting in het centrum](https://lichtplein.nl/kennis/stationsweg-drachten-centrumverlichting/): In het hart van Drachten verlicht een robuust straatarmatuur de Stationsweg: laag verbruik, weinig verblinding en een tijdloos ontwerp. Wat dit project leert voor vergelijkbare centrumstraten en hoe de VIA-serie van Lichtplein daarop aansluit.
+- [Kromme Nieuwe Gracht, Utrecht: licht bij een monumentaal pand](https://lichtplein.nl/kennis/kromme-nieuwe-gracht-utrecht-monumentaal/): Aan de Kromme Nieuwe Gracht in Utrecht kreeg een monumentaal grachtenpand een klassiek ogend armatuur met moderne LED. Wat er komt kijken bij licht in een beschermd stadsgezicht en welke series van Lichtplein daarbij passen.
+- [Zaanweg Oost, Zaandam: klassieke lantaarns met moderne techniek](https://lichtplein.nl/kennis/zaanweg-oost-zaandam-klassieke-gloed/): Op de Zaanweg Oost in Zaandam, een dijkweg langs de Zaan, zorgen klassieke lantaarns met LED voor een rustige, gelijkmatige gloed die past bij de historische omgeving. Zo vertaalt u dit beeld naar uw eigen project, met een paaltop uit Paaltop of een klassiek model op aanvraag en aluminium masten van CIVIS.
+- [Kraaiheide, Den Helder: compacte verlichting in de duinen](https://lichtplein.nl/kennis/kraaiheide-den-helder-compacte-wijkverlichting/): In een woonbuurt aan de rand van de duinen bij Den Helder staan kleine armaturen met een hoog rendement op lage masten. Wat deze aanpak leert en hoe u een vergelijkbaar resultaat bereikt met Paaltop en VIA.
+- [Heereweg, Lisse: een klassieke lantaarn als blikvanger](https://lichtplein.nl/kennis/heereweg-lisse-klassieke-lantaarn/): Op de Heereweg in Lisse, de hoofdstraat van het bollendorp, zorgen klassieke lantaarns met twee lichtverdelingen en tot 4.500 lumen voor een helder, rustig straatbeeld. Wat een dorpscentrum aan licht vraagt en hoe u een vergelijkbaar beeld opzet met Paaltop of een klassiek model op aanvraag.
+- [Sassenheim: comfortabel licht zonder verblinding](https://lichtplein.nl/kennis/sassenheim-comfortabel-licht-zonder-verblinding/): In een gemeentelijke straat in Sassenheim staat een eenvoudig vormgegeven straatarmatuur met twee onafhankelijke lichtbronnen, samen goed voor circa 1.500 tot 15.000 lumen. Waarom juist die eenvoud weinig verblinding geeft en hoe u hetzelfde bereikt met de straatarmaturen van VIA.
+- [Veenendaal: minimalistische verlichting bij een woning](https://lichtplein.nl/kennis/veenendaal-minimalistisch-armatuur-bij-woning/): Bij een vrijstaande woning in Veenendaal verlicht een strak, minimalistisch paaltoparmatuur op een lage mast de oprit en de tuin. Wat dit project leert en hoe u een vergelijkbaar beeld bouwt met Paaltop en de aluminium mast van 3 meter uit CIVIS.
+- [Flaneerkade, Den Helder: maatwerk met het gemeentelogo in het armatuur](https://lichtplein.nl/kennis/flaneerkade-den-helder-maatwerk-schild/): Op de Flaneerkade in Den Helder staat een lichtmast waarvan het armatuur het logo van de gemeente draagt: een maatwerkschild, ontworpen door een stedenbouwkundige. Wat zo'n detail vraagt van armatuur, mast en kustbestendigheid en hoe u vergelijkbaar maatwerk bij Lichtplein aanvraagt.
+- [Gemeente Veenendaal: diamantvormige paaltoparmaturen in de wijk](https://lichtplein.nl/kennis/gemeente-veenendaal-diamantvormige-paaltop/): In een woonwijk in Veenendaal zorgen diamantvormige paaltoparmaturen met opale kap en warmwit licht van 3000 K voor een rustig straatbeeld en goede gezichtsherkenning. Wat dit project leert en hoe u hetzelfde bouwt met Paaltop en TURRIS.
+- [Genemuiden: terreinverlichting bij een productiebedrijf](https://lichtplein.nl/kennis/buitink-genemuiden-bedrijfsterrein/): Het terrein van een productiebedrijf in Genemuiden kreeg nieuwe LED-armaturen op masten: functioneel licht voor logistiek en veiligheid, met weinig verblinding naar de omgeving. Wat daar is gedaan en hoe u hetzelfde bouwt met VIA, FLUX en TURRIS.
+- [Spoorbrughof, Apeldoorn: verlichting van een nieuw woonhof](https://lichtplein.nl/kennis/spoorbrughof-apeldoorn-woonhof/): In een nieuwbouwhof in Apeldoorn staan compacte straatarmaturen op lage masten, die rijbaan en voetpaden gelijkmatig verlichten zonder het kleinschalige karakter te verstoren. Wat deze aanpak leert en hoe u hetzelfde bereikt met VIA en CIVIS.
+- [Sint Jozefkerk, Achterveld: klassieke verlichting rond het kerkplein](https://lichtplein.nl/kennis/sint-jozefkerk-achterveld-kerkplein/): Rond de Sint Jozefkerk in Achterveld staan klassieke lantaarns met LED-techniek die het kerkplein veilig en sfeervol verlichten zonder het historische gebouw te overstemmen. Wat een kerkplein aan licht vraagt en hoe u een vergelijkbaar beeld opzet met Paaltop of een klassiek model op aanvraag.
+<!-- blogmotor:end -->
 
 Sitemap met alle pagina's: https://lichtplein.nl/sitemap.xml
