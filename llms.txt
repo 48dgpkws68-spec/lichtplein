@@ -294,8 +294,9 @@ Actuele vanafprijzen per productgroep, automatisch bijgewerkt uit de site. Elke 
 
 
 <!-- blogmotor:start -->
-## Kennisbank (75 artikelen, ook in het Engels onder /en/kennis/ en Duits onder /de/kennis/)
+## Kennisbank (76 artikelen, ook in het Engels onder /en/kennis/ en Duits onder /de/kennis/)
 
+- [LED-paneel in systeemplafond: inbouw, opbouw of hangend](https://lichtplein.nl/kennis/led-paneel-systeemplafond-inbouw-opbouw-hangend/): In een systeemplafond legt u een LED-paneel in het T-profiel, zonder extra materiaal. Op een stuc- of betonplafond schroeft u een opbouwframe tegen het plafond en zet u het paneel erin. Onder een open plafond hangt u het paneel aan een ophangset. Alle drie de montages passen bij de panelen uit de serie QUADRA.
 - [Hoeveel lux per ruimte: tabel van kantoor tot terrein](https://lichtplein.nl/kennis/hoeveel-lux-per-ruimte/): Gangbare richtwaarden zijn 100 lux voor opslag, 150 lux voor gangpaden tussen stellingen, 300 lux voor een werkplaats, 500 lux voor kantoorwerk en montage, 75 lux in een parkeergarage en 5 tot 20 lux op een parkeerterrein. Het aantal armaturen volgt uit (lux × m²) ÷ (benuttingsfactor × onderhoudsfactor) ÷ lumen per armatuur.
 - [LED-paneel 60x60 of 62x62: welke maat past](https://lichtplein.nl/kennis/led-paneel-60x60-of-62x62/): Een LED-paneel van 60x60 cm past in een systeemplafond met een raster van 600 mm, een paneel van 62x62 cm in een raster van 625 mm. Meet hart op hart over vier velden: 2.400 mm betekent 60x60, 2.500 mm betekent 62x62. De maten zijn niet uitwisselbaar. Beide maten vindt u in de serie QUADRA.
 - [LED TL-armatuur aansluiten: buis of nieuwe armatuur](https://lichtplein.nl/kennis/tl-armatuur-naar-led-buis-of-armatuur/): Zit er een starter in de TL-armatuur, dan plaatst u een LED-buis met LED-starter zonder iets aan de bedrading te veranderen. Zonder starter heeft de armatuur een elektronisch voorschakelapparaat: dan moet u overbruggen en draagt u in de regel zelf de verantwoordelijkheid voor de omgebouwde armatuur. Een complete waterdichte LED-armatuur is dan meestal de betere keuze.
