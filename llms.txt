@@ -294,8 +294,9 @@ Actuele vanafprijzen per productgroep, automatisch bijgewerkt uit de site. Elke 
 
 
 <!-- blogmotor:start -->
-## Kennisbank (78 artikelen, ook in het Engels onder /en/kennis/ en Duits onder /de/kennis/)
+## Kennisbank (79 artikelen, ook in het Engels onder /en/kennis/ en Duits onder /de/kennis/)
 
+- [Paardenbak verlichten: lichtmasten, lux en kosten](https://lichtplein.nl/kennis/paardenbak-verlichten-masten-en-lux/): Een rijbak van 20x40 meter verlicht u voor recreatief rijden en training met vier lichtmasten van 6 meter op de lange zijden, elk met twee LED-schijnwerpers van 200 W: gemiddeld circa 120 lux. Voor 20x60 worden het zes masten. Lichtplein levert masten, schijnwerpers en aansluitkasten vanaf 2.791,60 euro excl. btw voor een 20x40-bak, binnen 5 werkdagen.
 - [Lichtmast plaatsen: grondstuk, diepte en aansluiting](https://lichtplein.nl/kennis/lichtmast-plaatsen-fundering-en-diepte/): Een conische aluminium mast van 4 meter graaft u 800 mm in, een mast van 6 meter 1.150 mm: dat is de lengte van het geïsoleerde grondstuk. Zet de mast loodrecht, vul in lagen aan en verdicht goed. Daarna voert u de grondkabel in en monteert u een mastaansluitkast achter het deurluik.
 - [Hoeveel LED-armaturen op één groep: inschakelstroom](https://lichtplein.nl/kennis/hoeveel-led-armaturen-op-een-groep/): Hoeveel LED-armaturen op één groep passen, bepaalt meestal niet het vermogen maar de inschakelstroom van de drivers. Elke driver trekt bij inschakelen kort een hoge piek; samen laten die een B16-automaat afschakelen lang voordat 3.680 W bereikt is. Het maximale aantal per automaat staat in de datasheet van de driver.
 - [LED-paneel in systeemplafond: inbouw, opbouw of hangend](https://lichtplein.nl/kennis/led-paneel-systeemplafond-inbouw-opbouw-hangend/): In een systeemplafond legt u een LED-paneel in het T-profiel, zonder extra materiaal. Op een stuc- of betonplafond schroeft u een opbouwframe tegen het plafond en zet u het paneel erin. Onder een open plafond hangt u het paneel aan een ophangset. Alle drie de montages passen bij de panelen uit de serie QUADRA.
