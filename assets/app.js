@@ -529,4 +529,63 @@
     draw();
   })();
 
+  // ---------------------------------------------------------------- lichtscan (10 dec 2026)
+  (function () {
+    var D = window.LP_SCAN, box = $("#lsc"); if (!D || !box) return;
+    var N = {}, num = function (v, d) { v = parseFloat(String(v).replace(",", ".")); return isNaN(v) ? d : v; };
+    var qs = new URLSearchParams(location.search);
+    D.forEach(function (x) { N[x.k] = Math.max(0, parseInt(qs.get(x.k), 10) || 0); });
+    ["u", "d", "e"].forEach(function (k) { var v = qs.get(k), el = $("#lsc-" + k); if (v && el) el.value = v; });
+    function fmt(v, dec) { return new Intl.NumberFormat("nl-NL", { maximumFractionDigits: dec || 0, minimumFractionDigits: dec || 0 }).format(v); }
+    function calc() {
+      var u = Math.min(24, Math.max(1, num($("#lsc-u").value, 10))), d = Math.min(7, Math.max(1, num($("#lsc-d").value, 5)));
+      var pr = Math.max(0, num($("#lsc-e").value, 0.25)), mo = Math.max(0, num($("#lsc-m").value, 0)), h = u * d * 52;
+      var r = { h: h, pr: pr, kOld: 0, kNew: 0, mat: 0, mon: 0, n: 0, lines: [] };
+      D.forEach(function (x) {
+        var n = N[x.k] || 0; if (!n) return;
+        r.n += n; r.kOld += x.w * n * h / 1000; r.kNew += x.wn * n * h / 1000;
+        var q = n * x.n; r.mat += q * x.p; r.mon += n * mo;
+        r.lines.push({ x: x, n: n, q: q });
+      });
+      r.save = (r.kOld - r.kNew) * pr; r.cost = r.mat + r.mon; r.pay = r.save > 0 ? r.cost / r.save * 12 : 0;
+      return r;
+    }
+    function draw() {
+      $$("[data-k]", box).forEach(function (i) { i.value = N[i.getAttribute("data-k")] || 0; });
+      var r = calc(), out = $("#lsc-out"), qb = $("#lsc-quote"), sum = $("#lsc-sum");
+      if (!r.n) { out.innerHTML = '<p class="soft">Vul links het aantal armaturen in.</p>'; qb.disabled = true; if (sum) sum.value = ""; return; }
+      var pay = r.pay < 1 ? "minder dan 1 maand" : fmt(Math.ceil(r.pay)) + (Math.ceil(r.pay) === 1 ? " maand" : " maanden");
+      var big = r.kOld >= 50000 ? '<p class="lsc-plicht">Uw verlichting alleen verbruikt al meer dan 50.000 kWh per jaar. U valt daarmee onder de energiebesparingsplicht.</p>'
+        : (r.pay <= 60 ? '<p class="lsc-plicht">Terugverdientijd binnen 5 jaar: valt uw bedrijf onder de energiebesparingsplicht, dan bent u verplicht deze ombouw uit te voeren.</p>' : "");
+      out.innerHTML = '<div class="lsc-big"><span>Besparing per jaar</span><b>&euro; ' + fmt(r.save) + '</b></div>' +
+        '<div class="lps-tot"><div><span>Verbruik nu</span><b>' + fmt(r.kOld) + ' kWh</b></div><div><span>Verbruik met LED</span><b>' + fmt(r.kNew) + ' kWh</b></div>' +
+        '<div><span>Minder stroom</span><b>' + fmt((1 - r.kNew / r.kOld) * 100) + '%</b></div>' +
+        '<div><span>Materiaal' + (r.mon ? " en montage" : "") + '</span><b>' + eur(r.cost) + '</b></div>' +
+        '<div class="p"><span>Terugverdiend in' + (r.mon ? "" : " (materiaal)") + '</span><b>' + pay + '</b></div><div><span>Netto over 10 jaar</span><b>&euro; ' + fmt(r.save * 10 - r.cost) + '</b></div></div>' + big +
+        '<table class="lps-tab">' + r.lines.map(function (l) { return "<tr><td>" + l.q + "&times;</td><td><a href=\"" + l.x.u + "\">" + esc(l.x.pn) + "</a><small>" + esc(l.x.c) + "</small></td><td>" + eur(l.q * l.x.p) + "</td></tr>"; }).join("") + "</table>";
+      qb.disabled = false;
+      if (sum) sum.value = r.lines.map(function (l) { return l.n + " x " + l.x.naam + " -> " + l.q + " x " + l.x.c + " " + l.x.pn; }).join("\n") +
+        "\nBranduren per jaar: " + fmt(r.h) + ", stroomprijs " + r.pr + "\nVerbruik nu " + fmt(r.kOld) + " kWh, met LED " + fmt(r.kNew) + " kWh\nBesparing per jaar EUR " + fmt(r.save) + ", materiaal EUR " + fmt(r.mat, 2) + ", terugverdiend in " + pay;
+    }
+    box.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-min],[data-plus]"); if (!b) return;
+      var k = b.getAttribute("data-min") || b.getAttribute("data-plus"), st = b.hasAttribute("data-plus") ? 1 : -1;
+      N[k] = Math.max(0, (N[k] || 0) + st); draw();
+    });
+    box.addEventListener("input", function (ev) {
+      var i = ev.target; if (i.hasAttribute("data-k")) N[i.getAttribute("data-k")] = Math.max(0, parseInt(i.value, 10) || 0);
+      var r = calc(), out = $("#lsc-out"); if (out) draw();
+    });
+    $("#lsc-u") && ["#lsc-u", "#lsc-d", "#lsc-e", "#lsc-m"].forEach(function (s) { $(s).addEventListener("input", draw); });
+    var qb = $("#lsc-quote");
+    if (qb) qb.addEventListener("click", function () {
+      var r = calc(); if (!r.n) return;
+      var it = readQ();
+      r.lines.forEach(function (l) { var ex = it.filter(function (i) { return i.sku === l.x.sku; })[0]; if (ex) ex.qty += l.q; else it.push({ sku: l.x.sku, qty: l.q }); });
+      writeQ(it); toast(T.added);
+      location.href = P + "/offerte/?project=1";
+    });
+    draw();
+  })();
+
 })();
