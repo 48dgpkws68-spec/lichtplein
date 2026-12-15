@@ -294,8 +294,9 @@ Actuele vanafprijzen per productgroep, automatisch bijgewerkt uit de site. Elke 
 
 
 <!-- blogmotor:start -->
-## Kennisbank (83 artikelen, ook in het Engels onder /en/kennis/ en Duits onder /de/kennis/)
+## Kennisbank (84 artikelen, ook in het Engels onder /en/kennis/ en Duits onder /de/kennis/)
 
+- [Wat kost LED-hallenverlichting per m²?](https://lichtplein.nl/kennis/led-hallenverlichting-kosten-per-m2/): LED-hallenverlichting kost aan armaturen ongeveer 0,63 tot 0,86 euro per m² excl. btw bij 200 lux, zonder montage en bekabeling. Een hal van 1.000 m² met 8 meter hoogte vraagt 20 UFO's van 150 W, samen 714,60 euro. Lichtplein levert deze UFO hallenlampen vanaf 28,52 euro, binnen 5 werkdagen.
 - [Gevelverlichting bedrijfspand met LED: vast regelen](https://lichtplein.nl/kennis/gevelverlichting-bedrijfspand-led/): Vaste gevelverlichting voor een bedrijfspand regelt u met wandarmaturen bij deuren, een afgeschermde schijnwerper voor de gevel en terrein en een sensor of schemerschakelaar per armatuur, zodat niemand meer handmatig schakelt. Lichtplein levert wandlantaarns met PIR vanaf 58,31 euro en IP66-schijnwerpers vanaf 36,24 euro excl. btw, binnen 5 werkdagen.
 - [Backlit of edge-lit LED-paneel: verschil en keuze](https://lichtplein.nl/kennis/backlit-of-edge-lit-led-paneel/): Een backlit LED-paneel heeft de LED's achter het lichtvlak, een edge-lit paneel in de rand met een lichtgeleider erachter. Backlit is meestal goedkoper per lumen en minder gevoelig voor vergeling, edge-lit is dunner en strakker van uiterlijk. Lichtplein levert beide in de serie QUADRA, backlit vanaf 11,22 euro excl. btw, binnen 5 werkdagen.
 - [LED-straatverlichting met schemersensor en dimprofiel](https://lichtplein.nl/kennis/straatverlichting-met-schemersensor-en-dimprofiel/): Een schemersensor per armatuur schakelt elk lichtpunt zelf aan bij donker, zonder schakelkast of stuurdraad. Een dimprofiel verlaagt het vermogen 's nachts en bespaart in ons rekenvoorbeeld bijna een derde van de energie. Lichtplein levert de LED-straatlamp koffermodel met schemerschakelaar vanaf 73,67 euro excl. btw, binnen 5 werkdagen.
