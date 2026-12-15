@@ -407,7 +407,7 @@
   /* ---- rem tegen scripts: formulier binnen 3 s na laden of met gevuld controleveld gaat niet weg en telt niet mee ---- */
   var T0 = Date.now();
   window.addEventListener("submit", function (e) {
-    var f = e.target; if (!f || !/formsubmit\.co/.test(f.getAttribute("action") || "")) return;
+    var f = e.target; if (!f || !/formsubmit\.co|formulier\.1v1battles\.com/.test(f.getAttribute("action") || "")) return;
     var h = f.querySelector('input[name="_honey"]');
     if (Date.now() - T0 < 3000 || (h && h.value)) { e.preventDefault(); e.stopImmediatePropagation(); }
   }, true);
