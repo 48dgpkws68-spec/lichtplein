@@ -304,10 +304,13 @@
     if (typeof window.__qdraw === "function") window.__qdraw();
   });
 
+  /* na een verstuurde offerte is de lijst leeg; pas op de bedankpagina, zodat een mislukte verzending niets wist */
+  try { if (/\/bedankt\/$/.test(location.pathname) && sessionStorage.getItem("lp-verstuurd")) { sessionStorage.removeItem("lp-verstuurd"); writeQ([]); } } catch (e) {}
+
   /* ---- winkelwagen-lade (17 dec 2026): zelfde lijst als /offerte/, met direct afrekenen via Shopify ---- */
-  var C = { nl: { t: "Winkelwagen", e: "Uw winkelwagen is nog leeg.", s: "Subtotaal", x: "excl. btw", v: "Verzendkosten en btw ziet u bij het afrekenen.", pay: "Afrekenen", q: "Als offerte aanvragen", big: "U bestelt een groot aantal. Vraag een projectprijs aan, u krijgt binnen 48 uur antwoord.", no: "Een van deze artikelen is alleen via een offerte te bestellen. U krijgt binnen 48 uur een prijs.", go: "Bekijk het assortiment", c: "Sluiten" },
-    en: { t: "Cart", e: "Your cart is still empty.", s: "Subtotal", x: "excl. VAT", v: "Shipping and VAT are shown at checkout.", pay: "Checkout", q: "Request as a quote", big: "You are ordering a large quantity. Request a project price, answer within 48 hours.", no: "One of these items can only be ordered through a quote. You get a price within 48 hours.", go: "Browse the range", c: "Close" },
-    de: { t: "Warenkorb", e: "Ihr Warenkorb ist noch leer.", s: "Zwischensumme", x: "zzgl. MwSt.", v: "Versand und MwSt. sehen Sie an der Kasse.", pay: "Zur Kasse", q: "Als Angebot anfragen", big: "Sie bestellen eine große Menge. Fragen Sie einen Projektpreis an, Antwort innerhalb von 48 Stunden.", no: "Einer dieser Artikel ist nur über ein Angebot bestellbar. Sie erhalten innerhalb von 48 Stunden einen Preis.", go: "Sortiment ansehen", c: "Schließen" } }[LANG];
+  var C = { nl: { t: "Winkelwagen", e: "Uw winkelwagen is nog leeg.", s: "Subtotaal", x: "excl. btw", v: "Verzendkosten en btw ziet u bij het afrekenen. Direct afrekenen kan voor levering in Nederland; voor andere landen vraagt u een offerte aan.", pay: "Afrekenen", q: "Als offerte aanvragen", big: "U bestelt een groot aantal. Vraag een projectprijs aan, u krijgt binnen 48 uur antwoord.", no: "Een van deze artikelen is alleen via een offerte te bestellen. U krijgt binnen 48 uur een prijs.", go: "Bekijk het assortiment", c: "Sluiten" },
+    en: { t: "Cart", e: "Your cart is still empty.", s: "Subtotal", x: "excl. VAT", v: "Shipping and VAT are shown at checkout. Direct checkout is available for delivery in the Netherlands; for other countries, request a quote.", pay: "Checkout", q: "Request as a quote", big: "You are ordering a large quantity. Request a project price, answer within 48 hours.", no: "One of these items can only be ordered through a quote. You get a price within 48 hours.", go: "Browse the range", c: "Close" },
+    de: { t: "Warenkorb", e: "Ihr Warenkorb ist noch leer.", s: "Zwischensumme", x: "zzgl. MwSt.", v: "Versand und MwSt. sehen Sie an der Kasse. Direkt bezahlen ist für Lieferung in die Niederlande möglich; für andere Länder fragen Sie bitte ein Angebot an.", pay: "Zur Kasse", q: "Als Angebot anfragen", big: "Sie bestellen eine große Menge. Fragen Sie einen Projektpreis an, Antwort innerhalb von 48 Stunden.", no: "Einer dieser Artikel ist nur über ein Angebot bestellbar. Sie erhalten innerhalb von 48 Stunden einen Preis.", go: "Sortiment ansehen", c: "Schließen" } }[LANG];
   var cartEl = null, cartBack = null;
   function cartDraw() {
     if (!cartEl) return;
@@ -442,7 +445,7 @@
     var qa = $("#q-add"); if (qa) qa.addEventListener("click", function () { var v = ($("#q-sku").value || "").trim(), n = parseInt($("#q-qty").value, 10) || 1; byIndex(function (by) { var f = look(by, v); if (f) { addQ(f.sku, n, f.m); $("#q-sku").value = ""; draw(); } else toast(T.unknown); }); });
     var qs = $("#q-sku"); if (qs) qs.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); qa.click(); } });
     draw();
-    if (form) form.addEventListener("submit", function () { setTimeout(function () { writeQ([]); }, 800); });
+    if (form) form.addEventListener("submit", function () { try { sessionStorage.setItem("lp-verstuurd", "1"); } catch (e) {} });
   }
   /* ---- korte aanvraag op lege offertelijst (27 nov 2026) ---- */
   var qk = $("#qkort"); if (qk) qk.addEventListener("submit", function () { try { if (window.umami && umami.track) umami.track("offerte-kort", { taal: LANG }); } catch (e) {} });
