@@ -731,3 +731,10 @@ table.snel td:first-child{width:auto}
 .lsc-big b{font-size:clamp(2rem,4vw,2.8rem);color:#5fe0a0;line-height:1.05}
 .lsc-plicht{margin:.9rem 0 0;padding:.7rem .85rem;border-radius:12px;background:var(--neon-soft);border:1px solid rgba(61,139,255,.4);color:var(--ink);font-size:.88rem}
 @media(max-width:900px){.lsc{grid-template-columns:1fr}.lsc .lps-sum{position:static}.lsc-row{grid-template-columns:56px minmax(0,1fr);}.lsc-img{width:56px;height:56px}.lsc-row .qty{grid-column:1/-1;justify-self:start}}
+
+/* telefoonnummer (17 dec 2026) */
+.ticker .tel{color:#fff;font-weight:600;text-decoration:none}.ticker .tel:hover{text-decoration:underline}
+.tel-ico{display:none;width:40px;height:40px;align-items:center;justify-content:center;color:inherit;flex:none}.tel-ico svg{width:20px;height:20px}
+@media (max-width:1480px){.ticker .l2{display:none}}
+@media (max-width:640px){.tel-ico{display:inline-flex;width:36px}.top .bar{gap:.4rem}.tools{gap:.3rem;margin-left:auto}.quote-link{padding-left:.7rem;padding-right:.7rem}.lang a{padding-left:.45rem;padding-right:.45rem}}
+@media (max-width:350px){.quote-link svg{display:none}}
