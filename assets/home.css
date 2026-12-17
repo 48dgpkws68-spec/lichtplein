@@ -340,8 +340,7 @@ background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--f-body)}
 /* aanvullingen */
 .nh h1,.nh h2,.nh h3{color:inherit}
 .nh input,.nh textarea{background:#fff;color:var(--ink);border-color:var(--line);font-size:16px}
-.nh .h-wrap{max-width:1216px}
-.nh .h-hero-in{padding-inline:clamp(16px,4vw,36px)}
+.nh .h-wrap{max-width:var(--max);padding-inline:clamp(16px,3vw,28px)}
 .nh .h-shelf .h-tile:nth-child(1){top:0;left:0;--d:-1s}
 /* projectprijs: wit in plaats van een gekleurd vlak */
 .nh .h-quote{background:#fff;color:var(--ink)}
