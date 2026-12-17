@@ -775,3 +775,5 @@ table.snel td:first-child{width:auto}
 .cd-tot{display:flex;justify-content:space-between;font-size:1.1rem}.cd-tot small{color:#667089}
 .cd-msg{background:#FFF4E2;color:#8A4A00;border-radius:10px;padding:.7rem .85rem;font-size:13.5px;line-height:1.4}
 @media (min-width:1081px) and (max-width:1300px){.nav a,.nav button{font-size:13px}.nav{gap:1.05rem}}
+
+.fbedrijf{margin:1.6rem 0 0;font-size:13px;color:var(--ink2)}
