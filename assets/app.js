@@ -5,9 +5,9 @@
   var P = { en: "/en", de: "/de" }[LANG] || "";
   var LOC = "nl-NL";
   var T = {
-    nl: { added: "Toegevoegd aan offerte", none: "Geen resultaten", each: "per stuk", set: "per set", req: "op aanvraag", results: "resultaten", empty: "Uw offertelijst is nog leeg", rm: "Verwijder", art: "Kennisbank", proj: "projectprijs op aanvraag", versions: "uitvoeringen", from: "vanaf", unknown: "onbekend artikelnummer", min: "min.", added_n: "artikelen toegevoegd aan uw offerte", note: "Graag een projectprijs voor de aantallen in deze lijst.", add: "+ Toevoegen" },
-    en: { added: "Added to quote", none: "No results", each: "each", set: "per set", req: "on request", results: "results", empty: "Your quote list is still empty", rm: "Remove", art: "Knowledge base", proj: "project price on request", versions: "versions", from: "from", unknown: "unknown item number", min: "min.", added_n: "items added to your quote", note: "Please quote a project price for the quantities in this list.", add: "+ Add" },
-    de: { added: "Zum Angebot hinzugefügt", none: "Keine Ergebnisse", each: "je Stück", set: "je Set", req: "auf Anfrage", results: "Ergebnisse", empty: "Ihre Angebotsliste ist noch leer", rm: "Entfernen", art: "Wissen", proj: "Projektpreis auf Anfrage", versions: "Ausführungen", from: "ab", unknown: "unbekannte Artikelnummer", min: "mind.", added_n: "Artikel zum Angebot hinzugefügt", note: "Bitte einen Projektpreis für die Mengen in dieser Liste.", add: "+ Hinzufügen" }
+    nl: { added: "Toegevoegd aan winkelwagen", none: "Geen resultaten", each: "per stuk", set: "per set", req: "op aanvraag", results: "resultaten", empty: "Uw offertelijst is nog leeg", rm: "Verwijder", art: "Kennisbank", proj: "projectprijs op aanvraag", versions: "uitvoeringen", from: "vanaf", unknown: "onbekend artikelnummer", min: "min.", added_n: "artikelen toegevoegd aan uw offerte", note: "Graag een projectprijs voor de aantallen in deze lijst.", add: "+ Toevoegen" },
+    en: { added: "Added to cart", none: "No results", each: "each", set: "per set", req: "on request", results: "results", empty: "Your quote list is still empty", rm: "Remove", art: "Knowledge base", proj: "project price on request", versions: "versions", from: "from", unknown: "unknown item number", min: "min.", added_n: "items added to your quote", note: "Please quote a project price for the quantities in this list.", add: "+ Add" },
+    de: { added: "Zum Warenkorb hinzugefügt", none: "Keine Ergebnisse", each: "je Stück", set: "je Set", req: "auf Anfrage", results: "Ergebnisse", empty: "Ihre Angebotsliste ist noch leer", rm: "Entfernen", art: "Wissen", proj: "Projektpreis auf Anfrage", versions: "Ausführungen", from: "ab", unknown: "unbekannte Artikelnummer", min: "mind.", added_n: "Artikel zum Angebot hinzugefügt", note: "Bitte einen Projektpreis für die Mengen in dieser Liste.", add: "+ Hinzufügen" }
   }[LANG];
   var KEY = "lp-offerte";
   var VARIANTS = window.LP_VARIANTS || {};
@@ -304,6 +304,48 @@
     if (typeof window.__qdraw === "function") window.__qdraw();
   });
 
+  /* ---- winkelwagen-lade (17 dec 2026): zelfde lijst als /offerte/, met direct afrekenen via Shopify ---- */
+  var C = { nl: { t: "Winkelwagen", e: "Uw winkelwagen is nog leeg.", s: "Subtotaal", x: "excl. btw", v: "Verzendkosten en btw ziet u bij het afrekenen.", pay: "Afrekenen", q: "Als offerte aanvragen", big: "U bestelt een groot aantal. Vraag een projectprijs aan, u krijgt binnen 48 uur antwoord.", no: "Een van deze artikelen is alleen via een offerte te bestellen. U krijgt binnen 48 uur een prijs.", go: "Bekijk het assortiment", c: "Sluiten" },
+    en: { t: "Cart", e: "Your cart is still empty.", s: "Subtotal", x: "excl. VAT", v: "Shipping and VAT are shown at checkout.", pay: "Checkout", q: "Request as a quote", big: "You are ordering a large quantity. Request a project price, answer within 48 hours.", no: "One of these items can only be ordered through a quote. You get a price within 48 hours.", go: "Browse the range", c: "Close" },
+    de: { t: "Warenkorb", e: "Ihr Warenkorb ist noch leer.", s: "Zwischensumme", x: "zzgl. MwSt.", v: "Versand und MwSt. sehen Sie an der Kasse.", pay: "Zur Kasse", q: "Als Angebot anfragen", big: "Sie bestellen eine große Menge. Fragen Sie einen Projektpreis an, Antwort innerhalb von 48 Stunden.", no: "Einer dieser Artikel ist nur über ein Angebot bestellbar. Sie erhalten innerhalb von 48 Stunden einen Preis.", go: "Sortiment ansehen", c: "Schließen" } }[LANG];
+  var cartEl = null, cartBack = null;
+  function cartDraw() {
+    if (!cartEl) return;
+    byIndex(function (by) {
+      var rows = readQ().filter(function (i) { return by[i.sku]; }), sum = 0, m4 = 0, m6 = 0, big = false, all = true;
+      rows.forEach(function (i) { var p = by[i.sku]; if (p.p != null) sum += p.p * i.qty; if (!VARIANTS[i.sku]) all = false; if (i.qty >= (isMast(p) ? 20 : 100)) big = true; if (/^LP-TU10[12]$/.test(i.sku)) m4 += i.qty; if (/^LP-TU10[34]$/.test(i.sku)) m6 += i.qty; });
+      if (m4 > 10 || m6 > 10) big = true;
+      var ok = rows.length && all && !big;
+      $(".cd-list", cartEl).innerHTML = rows.length ? rows.map(function (i) { var p = by[i.sku];
+        return '<div class="cd-row"><img src="' + (p.i ? "/img/p/" + p.i : "/img/blank.svg") + '" alt="" width="56" height="56"><div><a href="' + url(p) + '">' + esc(name(p)) + "</a><small>" + (p.p != null ? eur(p.p) + " " + (p.u === "set" ? T.set : T.each) : T.req) + '</small></div><input type="number" min="' + p.m + '" step="' + (p.m > 1 ? p.m : 1) + '" value="' + i.qty + '" data-sku="' + p.sku + '" data-m="' + p.m + '" aria-label="' + esc(name(p)) + '"><b>' + (p.p != null ? eur(p.p * i.qty) : T.req) + '</b><button type="button" class="cd-rm" data-sku="' + p.sku + '" aria-label="' + T.rm + '">&times;</button></div>'; }).join("")
+        : '<div class="cd-empty"><p>' + C.e + '</p><a class="btn" href="' + P + '/assortiment/">' + C.go + "</a></div>";
+      $(".cd-foot", cartEl).hidden = !rows.length;
+      $(".cd-sum", cartEl).textContent = eur(sum);
+      var msg = $(".cd-msg", cartEl); msg.hidden = !rows.length || ok; msg.textContent = big ? C.big : C.no;
+      var pay = $(".cd-pay", cartEl); pay.hidden = !ok; $(".cd-foot>small", cartEl).hidden = !ok; pay.href = "https://" + SHOP + "/cart/" + rows.map(function (i) { return VARIANTS[i.sku] + ":" + i.qty; }).join(",");
+      var q = $(".cd-quote", cartEl); q.href = P + "/offerte/" + (big ? "?project=1" : ""); q.classList.toggle("btn-buy", !ok);
+    });
+  }
+  function cartOpen(on) {
+    if (on && !cartEl) {
+      cartEl = document.createElement("div"); cartEl.className = "cd";
+      cartEl.innerHTML = '<div class="cd-scrim"></div><div class="cd-panel" role="dialog" aria-modal="true" aria-label="' + C.t + '"><div class="cd-head"><b>' + C.t + '</b><button type="button" class="cd-x" aria-label="' + C.c + '">&times;</button></div><div class="cd-list"></div><div class="cd-foot"><p class="cd-msg" hidden></p><div class="cd-tot"><span>' + C.s + " <small>" + C.x + '</small></span><b class="cd-sum"></b></div><a class="btn btn-buy cd-pay" href="#" data-umami-event="afrekenen-lade">' + C.pay + '</a><a class="btn cd-quote" href="#">' + C.q + "</a><small>" + C.v + "</small></div></div>";
+      document.body.appendChild(cartEl);
+      cartEl.addEventListener("click", function (e) {
+        if (e.target.closest(".cd-x") || e.target.classList.contains("cd-scrim")) return cartOpen(false);
+        var rm = e.target.closest(".cd-rm"); if (rm) { writeQ(readQ().filter(function (i) { return i.sku !== rm.getAttribute("data-sku"); })); cartDraw(); }
+      });
+      cartEl.addEventListener("change", function (e) { var s = e.target.getAttribute("data-sku"); if (!s) return; var v = norm(e.target.value, parseInt(e.target.getAttribute("data-m"), 10) || 1); writeQ(readQ().map(function (i) { return i.sku === s ? { sku: s, qty: v } : i; })); cartDraw(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && cartEl.classList.contains("open")) cartOpen(false); });
+    }
+    if (!cartEl) return;
+    if (on) { cartBack = document.activeElement; cartDraw(); }
+    cartEl.classList.toggle("open", on); document.body.style.overflow = on ? "hidden" : "";
+    if (on) $(".cd-x", cartEl).focus(); else if (cartBack) cartBack.focus();
+  }
+  window.LPcart = { add: function (sku, qty) { addQ(sku, qty); cartOpen(true); }, open: function () { cartOpen(true); } };
+  if (!$("#offerte")) $$(".quote-link").forEach(function (a) { a.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); cartOpen(true); }); });
+
   /* ---- kennisbank: categorietabs ---- */
   var kt = $("#ktabs");
   if (kt) {
@@ -335,10 +377,10 @@
           return r.ok ? '<tr><td>' + (i + 1) + '</td><td><a href="' + url(r.p) + '">' + esc(nr(r.p)) + '</a> ' + esc(name(r.p)) + '</td><td>' + r.q + ' <small class="muted">(' + (r.rounded ? ROUNDED + " " + r.q + ", " : "") + T.min + " " + r.p.m + ')</small></td><td>' + (r.p.p != null ? eur(r.p.p * r.q) : T.req) + '</td></tr>'
                       : '<tr class="bad"><td>' + (i + 1) + '</td><td colspan="3">' + esc(r.line) + ' <small>' + T.unknown + "</small></td></tr>";
         }).join("") + "</tbody></table>";
-        sadd.hidden = !parsed.length; sadd.textContent = (LANG === "en" ? "Add " : LANG === "de" ? "" : "Zet ") + parsed.length + (LANG === "en" ? " items to quote" : LANG === "de" ? " Artikel zum Angebot" : " artikelen in offerte");
+        sadd.hidden = !parsed.length; sadd.textContent = (LANG === "en" ? "Add " : LANG === "de" ? "" : "Zet ") + parsed.length + (LANG === "en" ? " items to cart" : LANG === "de" ? " Artikel in den Warenkorb" : " artikelen in winkelwagen");
       });
     });
-    sadd.addEventListener("click", function () { parsed.forEach(function (x) { addQ(x.sku, x.qty); }); location.href = P + "/offerte/"; });
+    sadd.addEventListener("click", function () { parsed.forEach(function (x) { addQ(x.sku, x.qty); }); if ($(".nh")) { window.LPcart.open(); return; } location.href = P + "/offerte/"; });
   }
 
   /* ---- offertepagina ---- */
