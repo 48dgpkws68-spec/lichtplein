@@ -294,8 +294,9 @@ Actuele vanafprijzen per productgroep, automatisch bijgewerkt uit de site. Elke 
 
 
 <!-- blogmotor:start -->
-## Kennisbank (88 artikelen, ook in het Engels onder /en/kennis/ en Duits onder /de/kennis/)
+## Kennisbank (89 artikelen, ook in het Engels onder /en/kennis/ en Duits onder /de/kennis/)
 
+- [Hoeveel high bays in een magazijn: lux en aantal per m²](https://lichtplein.nl/kennis/hoeveel-high-bays-magazijn/): Reken het aantal high bays uit met N = lux × m² / (lumen × 0,48). Een magazijn van 1.000 m² op 8 meter hoogte met 200 lux heeft 12 UFO high bays van 36.000 lumen nodig, één per 83 m². Lichtplein levert die als ATRIA UFO hallenlamp met vermogensschakelaar vanaf 32,13 euro excl. btw, binnen 5 werkdagen.
 - [Werkplaats en garage verlichten: lux, armaturen, prijs](https://lichtplein.nl/kennis/werkplaats-en-garage-verlichten/): Een werkplaats of garagebedrijf heeft gangbaar 300 lux algemene verlichting nodig, met 500 lux of meer op de werkbank. Combineer hallenlampen aan het plafond met waterdichte lijnarmaturen naast de hefbrug. Lichtplein levert UFO hallenlampen vanaf 15,68 euro en waterdichte lijnarmaturen vanaf 5,78 euro excl. btw, binnen 5 werkdagen.
 - [LED-verlichting in koelcel en vriescel: zo kiest u](https://lichtplein.nl/kennis/led-verlichting-koelcel-en-vriescel/): Voor een koelcel of vriescel kiest u een gesloten waterdichte LED-armatuur van minimaal IP65, met een driver die bij de celtemperatuur start en een kap van polycarbonaat. Hang hem buiten de koude luchtstroom van de verdamper. Lichtplein levert waterdichte armaturen in de serie TRIVO vanaf 5,78 euro excl. btw, binnen 5 werkdagen.
 - [Voetbalveld verlichten met LED: lux, masten en kosten](https://lichtplein.nl/kennis/voetbalveld-verlichten-met-led/): Een voetbalveld verlicht u met 75 lux voor training en 200 lux voor clubwedstrijden. Voor een trainingsveld van 105x68 meter rekent u indicatief met zes masten van 15 meter en twaalf LED-schijnwerpers van 750 W. Lichtplein levert deze stadionschijnwerpers voor 304,43 euro excl. btw per stuk, binnen 5 werkdagen.
