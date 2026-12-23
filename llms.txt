@@ -294,8 +294,9 @@ Actuele vanafprijzen per productgroep, automatisch bijgewerkt uit de site. Elke 
 
 
 <!-- blogmotor:start -->
-## Kennisbank (89 artikelen, ook in het Engels onder /en/kennis/ en Duits onder /de/kennis/)
+## Kennisbank (90 artikelen, ook in het Engels onder /en/kennis/ en Duits onder /de/kennis/)
 
+- [Galerijverlichting vervangen in een VvE: kosten](https://lichtplein.nl/kennis/galerijverlichting-vervangen-vve/): Voor een VvE met 24 lichtpunten kost nieuwe galerijverlichting zonder montage ongeveer 2.300 tot 4.200 euro excl. btw, afhankelijk van sensor en noodverlichting. Een HI-LO PIR-armatuur dimt bij afwezigheid en blijft zo veilig. Lichtplein levert portiek- en galerijverlichting vanaf 91,39 euro excl. btw, binnen 5 werkdagen.
 - [Hoeveel high bays in een magazijn: lux en aantal per m²](https://lichtplein.nl/kennis/hoeveel-high-bays-magazijn/): Reken het aantal high bays uit met N = lux × m² / (lumen × 0,48). Een magazijn van 1.000 m² op 8 meter hoogte met 200 lux heeft 12 UFO high bays van 36.000 lumen nodig, één per 83 m². Lichtplein levert die als ATRIA UFO hallenlamp met vermogensschakelaar vanaf 32,13 euro excl. btw, binnen 5 werkdagen.
 - [Werkplaats en garage verlichten: lux, armaturen, prijs](https://lichtplein.nl/kennis/werkplaats-en-garage-verlichten/): Een werkplaats of garagebedrijf heeft gangbaar 300 lux algemene verlichting nodig, met 500 lux of meer op de werkbank. Combineer hallenlampen aan het plafond met waterdichte lijnarmaturen naast de hefbrug. Lichtplein levert UFO hallenlampen vanaf 15,68 euro en waterdichte lijnarmaturen vanaf 5,78 euro excl. btw, binnen 5 werkdagen.
 - [LED-verlichting in koelcel en vriescel: zo kiest u](https://lichtplein.nl/kennis/led-verlichting-koelcel-en-vriescel/): Voor een koelcel of vriescel kiest u een gesloten waterdichte LED-armatuur van minimaal IP65, met een driver die bij de celtemperatuur start en een kap van polycarbonaat. Hang hem buiten de koude luchtstroom van de verdamper. Lichtplein levert waterdichte armaturen in de serie TRIVO vanaf 5,78 euro excl. btw, binnen 5 werkdagen.
