@@ -12,6 +12,8 @@
   var KEY = "lp-offerte";
   var VARIANTS = window.LP_VARIANTS || {};
   var SHOP = "djtprm-a1.myshopify.com";
+  /* kassa in de taal van de pagina; zonder locale opent Shopify altijd Engels (25 dec 2026) */
+  var kassa = function (regels, korting) { var q = []; if (korting) q.push("discount=" + encodeURIComponent(korting)); if (document.documentElement.lang !== "en") q.push("locale=" + (document.documentElement.lang === "de" ? "de" : "nl")); return "https://" + SHOP + "/cart/" + regels + (q.length ? "?" + q.join("&") : ""); };
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -265,8 +267,8 @@
       $("#fc-opts").innerHTML = '<button type="button" class="opt-btn' + (frN === 0 ? " on" : "") + '" data-n="0">' + FRL.none + "</button>" + f.opts.map(function (o) { return '<button type="button" class="opt-btn' + (frN === o.n ? " on" : "") + '" data-n="' + o.n + '">' + o.n + FRL.g + " · " + eur(o.p) + "</button>"; }).join("");
       $$("#fc-opts .opt-btn").forEach(function (b) { b.addEventListener("click", function () { frN = parseInt(b.getAttribute("data-n"), 10); frRender(); upd(); }); }); frSum(); };
     var addAll = function () { addQ(sku, qty); var f = frPick(); if (f) addQ(f.o.sku, f.q); };
-    var upd = function () { out.value = qty; if (sub) sub.textContent = isNaN(price) ? T.req : (qty >= tier2 ? T.proj : eur(price * qty + frCost())); var co = $("#checkout"); if (co) { var fp = frPick(); co.href = "https://" + SHOP + "/cart/" + VARIANTS[sku] + ":" + qty + frCart(); co.hidden = !VARIANTS[sku] || qty >= tier2 || (shipmax && qty > shipmax) || (fp && !VARIANTS[fp.o.sku]); } var sn = $("#ship-note"); if (sn) sn.hidden = !(shipmax && qty > shipmax); frSum(); $$(".pricebox tr").forEach(function (tr) { var min = parseInt(tr.getAttribute("data-min"), 10); if (!isNaN(min)) tr.classList.toggle("on", qty >= min && qty < parseInt(tr.getAttribute("data-max"), 10)); }); if (ups) ups.hidden = qty < hint; $$(".mini[data-sync] .add-bundle").forEach(function (b) { b.setAttribute("data-qty", qty); }); samenUpd(); };
-    var samenUpd = function () { var any = false; $$(".samen[data-for]").forEach(function (g) { var on = g.getAttribute("data-for") === sku; g.hidden = !on; if (!on) return; any = true; var mu = parseInt(g.getAttribute("data-mult"), 10) || 1, fr = g.getAttribute("data-frame"); $$(".add-bundle", g).forEach(function (b) { b.setAttribute("data-qty", b.getAttribute("data-sku") === fr ? qty * mu : mu); }); var go = $(".samen-go", g); if (go) { go.hidden = !(VARIANTS[sku] && VARIANTS[fr]) || qty >= tier2; go.href = "https://" + SHOP + "/cart/" + VARIANTS[sku] + ":" + qty + "," + VARIANTS[fr] + ":" + (qty * mu); } }); var w = $("#samen"); if (w) w.hidden = !any; };
+    var upd = function () { out.value = qty; if (sub) sub.textContent = isNaN(price) ? T.req : (qty >= tier2 ? T.proj : eur(price * qty + frCost())); var co = $("#checkout"); if (co) { var fp = frPick(); co.href = kassa(VARIANTS[sku] + ":" + qty + frCart()); co.hidden = !VARIANTS[sku] || qty >= tier2 || (shipmax && qty > shipmax) || (fp && !VARIANTS[fp.o.sku]); } var sn = $("#ship-note"); if (sn) sn.hidden = !(shipmax && qty > shipmax); frSum(); $$(".pricebox tr").forEach(function (tr) { var min = parseInt(tr.getAttribute("data-min"), 10); if (!isNaN(min)) tr.classList.toggle("on", qty >= min && qty < parseInt(tr.getAttribute("data-max"), 10)); }); if (ups) ups.hidden = qty < hint; $$(".mini[data-sync] .add-bundle").forEach(function (b) { b.setAttribute("data-qty", qty); }); samenUpd(); };
+    var samenUpd = function () { var any = false; $$(".samen[data-for]").forEach(function (g) { var on = g.getAttribute("data-for") === sku; g.hidden = !on; if (!on) return; any = true; var mu = parseInt(g.getAttribute("data-mult"), 10) || 1, fr = g.getAttribute("data-frame"); $$(".add-bundle", g).forEach(function (b) { b.setAttribute("data-qty", b.getAttribute("data-sku") === fr ? qty * mu : mu); }); var go = $(".samen-go", g); if (go) { go.hidden = !(VARIANTS[sku] && VARIANTS[fr]) || qty >= tier2; go.href = kassa(VARIANTS[sku] + ":" + qty + "," + VARIANTS[fr] + ":" + (qty * mu)); } }); var w = $("#samen"); if (w) w.hidden = !any; };
     var minus = $("#min"), plus = $("#plus");
     if (minus) minus.addEventListener("click", function () { qty = Math.max(moq, qty - step); upd(); });
     if (plus) plus.addEventListener("click", function () { qty = maxq ? Math.min(maxq, qty + step) : qty + step; upd(); });
@@ -374,7 +376,7 @@
       $(".cd-foot", cartEl).hidden = !rows.length;
       $(".cd-sum", cartEl).textContent = eur(sum);
       var msg = $(".cd-msg", cartEl); msg.hidden = !rows.length || ok; msg.textContent = big ? C.big : C.no;
-      var pay = $(".cd-pay", cartEl); pay.hidden = !ok; $(".cd-foot>small", cartEl).hidden = !ok; pay.href = "https://" + SHOP + "/cart/" + rows.map(function (i) { return VARIANTS[i.sku] + ":" + i.qty; }).join(",");
+      var pay = $(".cd-pay", cartEl); pay.hidden = !ok; $(".cd-foot>small", cartEl).hidden = !ok; pay.href = kassa(rows.map(function (i) { return VARIANTS[i.sku] + ":" + i.qty; }).join(","));
       var q = $(".cd-quote", cartEl); q.href = P + "/offerte/" + (big ? "?project=1" : ""); q.classList.toggle("btn-buy", !ok);
     });
   }
@@ -482,7 +484,7 @@
         var ids = rows.filter(function (i) { return VARIANTS[i.sku]; }).map(function (i) { return VARIANTS[i.sku] + ":" + i.qty; });
         var m4 = 0, m6 = 0; rows.forEach(function (i) { if (/^LP-TU10[12]$/.test(i.sku)) m4 += i.qty; if (/^LP-TU10[34]$/.test(i.sku)) m6 += i.qty; });
         var allOk = ids.length === rows.length && !big && m4 <= 10 && m6 <= 10; // verzending masten: 170/210 euro per zending van 1 t/m 10 (26 nov 2026)
-        var co = $("#q-checkout"); if (co) { co.hidden = !allOk; co.href = "https://" + SHOP + "/cart/" + ids.join(","); }
+        var co = $("#q-checkout"); if (co) { co.hidden = !allOk; co.href = kassa(ids.join(",")); }
         var cn = $("#q-chk-note"); if (cn) cn.hidden = allOk || !ids.length;
         $$("input[data-sku]", list).forEach(function (inp) { inp.addEventListener("change", function () { var v = norm(inp.value, by[inp.getAttribute("data-sku")].m); writeQ(readQ().map(function (x) { return x.sku === inp.getAttribute("data-sku") ? { sku: x.sku, qty: v } : x; })); draw(); }); });
         $$(".rm", list).forEach(function (b) { b.addEventListener("click", function () { writeQ(readQ().filter(function (x) { return x.sku !== b.getAttribute("data-sku"); })); draw(); }); });
@@ -597,7 +599,7 @@
       var many = n > D.max; veel.hidden = !many;
       var ids = L.map(function (x) { return VARIANTS[x[0]] ? VARIANTS[x[0]] + ":" + (x[1] * n) : null; });
       var ok = ids.every(Boolean) && !many;
-      buy.hidden = !ok; if (ok) buy.href = "https://" + SHOP + "/cart/" + ids.join(",") + "?discount=" + encodeURIComponent(D.code);
+      buy.hidden = !ok; if (ok) buy.href = kassa(ids.join(","), D.code);
       q.disabled = false;
     }
     box.addEventListener("click", function (ev) {
