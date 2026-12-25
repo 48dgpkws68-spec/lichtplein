@@ -250,6 +250,23 @@ Actuele vanafprijzen per productgroep, automatisch bijgewerkt uit de site. Elke 
 
 <!-- producten:end -->
 
+<!-- koopwoorden:start -->
+## Keuzehulp per vermogen en maat
+
+Pagina's met de drie beste keuzes, een vergelijkingstabel, drie uitgerekende ruimtes en directe bestelknoppen. Prijzen excl. btw, per stuk.
+
+- [LED high bay 100 watt](https://lichtplein.nl/led-high-bay-100-watt/): UFO met standen 70, 100 en 130 W € 32,13; UFO slank 100 W € 15,68; UFO 100 W dimbaar € 28,52
+- [LED high bay 150 watt](https://lichtplein.nl/led-high-bay-150-watt/): UFO met standen 90, 120 en 150 W € 39,35; UFO slank 150 W € 19,55; UFO 150 W, 190 lm/W € 41,16
+- [LED high bay 200 watt](https://lichtplein.nl/led-high-bay-200-watt/): UFO met standen 120, 160 en 200 W € 47,70; UFO slank 200 W € 27,24; UFO 200 W, 200 lm/W € 59,76
+- [LED paneel 60x60 voor systeemplafond](https://lichtplein.nl/led-paneel-60x60/): Backlit 60x60, UGR<19, voordeellijn € 12,12; Backlit 60x60, UGR<19 € 19,23; Backlit 60x60, UGR<19, 200 lm/W € 24,47
+- [LED paneel met bewegingssensor](https://lichtplein.nl/led-paneel-met-sensor/): Sensorpaneel 60x60, 36 W € 29,90; Sensorpaneel 60x60, 28 W € 31,71; Sensorpaneel 30x120, 28 W € 33,51
+- [LED TL-armatuur 150 cm waterdicht](https://lichtplein.nl/led-tl-armatuur-150-cm/): Armatuur 150 cm, 45 W, doorlusbaar € 13,98; Armatuur 150 cm, 50 W, doorlusbaar € 22,65; Armatuur 150 cm, 200 lm/W, doorlusbaar € 33,51
+- [LED TL-buis 150 cm T8](https://lichtplein.nl/led-tl-buis-150-cm/): LED-buis 150 cm, kunststof € 3,69; LED-buis 150 cm, aluminium € 9,89; LED-buis 150 cm met sensor € 16,17
+- [LED-straatlamp met schemersensor](https://lichtplein.nl/led-straatlamp-met-schemersensor/): Straatlamp 60 W met schemersensor € 73,67; Straatlamp 100 W met schemersensor € 89,79; Straatlamp 150 W met schemersensor € 115,83
+- [Lichtmast 4 meter, prijs compleet](https://lichtplein.nl/lichtmast-4-meter/): Compleet lichtpunt met ringlamp € 688,29; Compleet lichtpunt met straatlamp 60 W € 530,48; Lichtmast 4 meter, blank aluminium € 404,00
+- [Lichtmast 6 meter, prijs compleet](https://lichtplein.nl/lichtmast-6-meter/): Compleet lichtpunt met straatlamp 100 W € 642,26; Lichtmast 6 meter, blank aluminium € 508,00; Lichtmast 6 meter, zwart RAL 9005 € 578,00
+<!-- koopwoorden:einde -->
+
 <!-- pakketten:start -->
 ## Projectpakketten met vaste totaalprijs
 

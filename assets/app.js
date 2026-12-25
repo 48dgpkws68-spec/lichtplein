@@ -584,6 +584,7 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(".lijst-add"); if (!b) return;
     e.preventDefault(); var l = leesLijst(b.getAttribute("data-lijst")); if (!l.length) return;
+    var kq = b.parentNode.querySelector(".kw-q"), km = kq ? Math.max(1, Math.min(9999, parseInt(kq.value, 10) || 1)) : 1; if (km > 1) l.forEach(function (i) { i.qty *= km; });  // aantal naast de knop (koopwoordpagina's)
     meld("pakket-add", { pakket: b.getAttribute("data-pakket") || "", taal: LANG });
     byIndex(function (by) { var it = readQ(); passend(l, by).forEach(function (n) { var ex = it.filter(function (i) { return i.sku === n.sku; })[0]; if (ex) ex.qty += n.qty; else it.push(n); }); writeQ(it); if ($("#offerte")) { if (window.__qdraw) window.__qdraw(); } else cartOpen(true); });
   });
