@@ -159,6 +159,55 @@
     return '<a class="card' + (p.o ? " is-outlet" : "") + '" href="' + url(p) + '"><div class="shot">' + (p.i ? '<img src="/img/p/' + p.i + '" alt="" loading="lazy" width="480" height="480">' : '<span class="none">' + esc(p.s) + "</span>") + (p.o ? '<span class="tag tag-outlet">OUTLET</span>' : '<span class="tag">' + esc(p.s) + '</span>') + '</div><div class="body"><div class="name">' + esc(name(p)) + '</div>' + (p.fam ? '<div class="chips"><span class="chip chip-n">' + p.n + " " + T.versions + '</span></div>' : "") + '<div class="foot"><div><div class="from">' + (p.fam ? T.from : esc(p.g)) + '</div><div class="price">' + (p.p != null ? eur(p.p) : T.req) + "</div></div></div></div></a>";
   }
 
+  /* ---- slimme 404 en balk bij oude artikelnummers (25 dec 2026) ---- */
+  function meld(naam, d) { var n = 0, f = function () { try { if (window.umami && umami.track) { umami.track(naam, d); return; } } catch (e) {} if (++n < 20) setTimeout(f, 300); }; f(); }
+  function oudLijst() { return fetch("/data/oud.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); }
+  var nf = $("#nf");
+  if (nf) {
+    var pad = location.pathname;
+    if (/\/404\.html$/.test(pad)) { try { pad = new URLSearchParams(location.search).get("pad") || pad; } catch (e) {} }
+    pad = String(pad).slice(0, 200);
+    /* alleen adressen op deze site: anders zou ?pad= bezoekers naar een vreemde site kunnen sturen */
+    var eigen = function (x) { try { if (!/^\/[a-z0-9\-_.\/%]*$/i.test(x) || /^\/\//.test(x)) return ""; var u = new URL(x, location.origin); return u.origin === location.origin && !/^\/\//.test(u.pathname) ? u.pathname : ""; } catch (e) { return ""; } };
+    var veld = $("#nf-pad"); if (veld) veld.value = pad;
+    var nfForm = $(".nf-vraag", nf); if (nfForm) nfForm.addEventListener("submit", function () { meld("offerte-kort", { taal: LANG, plek: "404" }); });
+    var eerstPrijs = function (l) { return l.filter(function (p) { return p.p != null && !p.o; }).concat(l.filter(function (p) { return p.p == null || p.o; })); };  /* eerst wat direct te bestellen is */
+    var tips = function (items) {
+      var ws = []; try { ws = fold(decodeURIComponent(pad)).split(" "); } catch (e) { ws = fold(pad).split(" "); }
+      ws = ws.filter(function (w) { return w.length > 2 && !/^(en|de|www|html?|php|product|serie|kennis|toepassing|collections?|products?|pages?|van|voor|met|het|een|the|and|for|und|mit|der|die|das|index|404|lp|led|verlichting)$/.test(w) && !/^\d+$/.test(w); });
+      var uit = [], zie = {}, erbij = function (l) { l.forEach(function (p) { var u = url(p); if (!zie[u] && uit.length < 4) { zie[u] = 1; uit.push(p); } }); };
+      if (ws.length) erbij(eerstPrijs(search(ws.join(" "), items, 24)));
+      ws.filter(function (w) { return w.length > 3; }).sort(function (a, b) { return b.length - a.length; }).forEach(function (w) { if (uit.length < 4) erbij(eerstPrijs(search(w, items, 24))); });
+      meld("404", { pad: pad, taal: LANG, voorstellen: uit.length });
+      if (!uit.length) return;
+      $(".nf-lijst", nf).innerHTML = uit.map(row).join(""); $("#nf-tips").hidden = false;
+    };
+    var kaal = function () { index().then(tips).catch(function () { meld("404", { pad: pad, taal: LANG, voorstellen: 0 }); }); };
+    var m404 = /lp-([a-z]{2})(\d{3})(?!\d)/i.exec(pad);
+    if (m404) {
+      var nr404 = ("LP-" + m404[1] + m404[2]).toUpperCase();
+      Promise.all([index(), oudLijst()]).then(function (r) {
+        var p = r[0].filter(function (x) { return x.sku === nr404; })[0], o = r[1][nr404];
+        if (p) location.replace(url(p)); else if (o) location.replace(P + o[1] + "?oud=" + nr404); else tips(r[0]);
+      }).catch(kaal);
+    } else if (eigen(pad) && pad !== pad.toLowerCase() && window.fetch) {
+      var laag = eigen(pad.toLowerCase().replace(/([^\/])$/, "$1/"));
+      fetch(laag, { method: "HEAD" }).then(function (r) { if (r.ok) location.replace(laag); else kaal(); }).catch(kaal);
+    } else kaal();
+  }
+  var oudNr = (/[?&]oud=(LP-[A-Z]{2}\d{3})(?:&|$)/.exec(location.search) || [])[1];
+  if (oudNr) oudLijst().then(function (d) {
+    var o = d[oudNr], main = $("#main"); if (!o || !main) return;
+    var nm = { nl: o[0], en: o[2], de: o[3] }[LANG] || "", prod = /\/product\//.test(location.pathname);
+    var B2 = { nl: ["U zocht", "artikel", "Dit artikel zit niet meer in ons assortiment.", "Het artikel op deze pagina komt er het dichtst bij.", "Hieronder ziet u wat wij nu wel leveren.", "Vraag een passend alternatief", "Let op: de beschermklasse (IP) kan afwijken."],
+      en: ["You were looking for", "item", "This item is no longer in our range.", "The item on this page is the closest match.", "Below is what we do supply now.", "Ask for a suitable alternative", "Please note: the protection rating (IP) may differ."],
+      de: ["Sie suchten", "Artikel", "Dieser Artikel ist nicht mehr in unserem Sortiment.", "Der Artikel auf dieser Seite kommt ihm am nächsten.", "Unten sehen Sie, was wir jetzt liefern.", "Passende Alternative anfragen", "Bitte beachten: Die Schutzart (IP) kann abweichen."] }[LANG];
+    var el = document.createElement("div"); el.className = "oudbalk"; el.setAttribute("role", "status");
+    el.innerHTML = '<div class="frame"><p>' + B2[0] + " <b>" + (nm ? esc(nm) + " (" + oudNr + ")" : B2[1] + " " + oudNr) + "</b>. " + B2[2] + " " + (prod ? B2[3] : B2[4]) + (/IP(4[4-9]|[56]\d)/.test(o[0]) && !/ip(4[4-9]|[56]\d)/.test(location.pathname) ? " " + B2[6] : "") + ' <a href="' + P + '/contact/" data-umami-event="oud-alternatief" data-umami-event-nummer="' + oudNr + '">' + B2[5] + "</a></p></div>";
+    main.insertBefore(el, main.firstChild);
+    meld("oud-artikel", { nummer: oudNr, doel: location.pathname });
+  });
+
   /* ---- seriepagina: filters ---- */
   var cat = $("[data-catalog]");
   if (cat) {
