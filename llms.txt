@@ -315,8 +315,9 @@ Totaal excl. btw, inclusief alle onderdelen en verzending in Nederland. Graafwer
 
 
 <!-- blogmotor:start -->
-## Kennisbank (91 artikelen, ook in het Engels onder /en/kennis/ en Duits onder /de/kennis/)
+## Kennisbank (92 artikelen, ook in het Engels onder /en/kennis/ en Duits onder /de/kennis/)
 
+- [LED-groothandel voor installateurs: inkopen in 2027](https://lichtplein.nl/kennis/led-groothandel-installateur-inkopen-2027/): Een goede LED-groothandel voor installateurs levert per stuk uit voorraad, noemt vaste prijzen excl. btw, levert binnen een week en geeft projectprijzen vanaf een duidelijke aantal. Vraag ook datasheets, garantietermijn en een offerte binnen 48 uur. Lichtplein levert armaturen binnen 5 werkdagen, met projectprijs vanaf 100 stuks per artikel.
 - [LED-verlichting vervangen in 2027: EIA en terugverdientijd](https://lichtplein.nl/kennis/led-verlichting-vervangen-2027-eia-terugverdientijd/): Een hal met 40 metaalhalide-armaturen van 400 W ombouwen naar UFO high bays van 100 W kost aan materiaal ruim 1.500 euro excl. btw en bespaart bij 3.000 branduren bijna 40.000 kWh per jaar. De EIA geldt alleen als de investering op de Energielijst 2027 staat. Lichtplein levert de ATRIA UFO hallenlamp vanaf 32,13 euro excl. btw, binnen 5 werkdagen.
 - [Galerijverlichting vervangen in een VvE: kosten](https://lichtplein.nl/kennis/galerijverlichting-vervangen-vve/): Voor een VvE met 24 lichtpunten kost nieuwe galerijverlichting zonder montage ongeveer 2.300 tot 4.200 euro excl. btw, afhankelijk van sensor en noodverlichting. Een HI-LO PIR-armatuur dimt bij afwezigheid en blijft zo veilig. Lichtplein levert portiek- en galerijverlichting vanaf 91,39 euro excl. btw, binnen 5 werkdagen.
 - [Hoeveel high bays in een magazijn: lux en aantal per m²](https://lichtplein.nl/kennis/hoeveel-high-bays-magazijn/): Reken het aantal high bays uit met N = lux × m² / (lumen × 0,48). Een magazijn van 1.000 m² op 8 meter hoogte met 200 lux heeft 12 UFO high bays van 36.000 lumen nodig, één per 83 m². Lichtplein levert die als ATRIA UFO hallenlamp met vermogensschakelaar vanaf 32,13 euro excl. btw, binnen 5 werkdagen.
