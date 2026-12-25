@@ -15,6 +15,63 @@
   /* kassa in de taal van de pagina; zonder locale opent Shopify altijd Engels (25 dec 2026) */
   var kassa = function (regels, korting) { var q = []; if (korting) q.push("discount=" + encodeURIComponent(korting)); if (document.documentElement.lang !== "en") q.push("locale=" + (document.documentElement.lang === "de" ? "de" : "nl")); return "https://" + SHOP + "/cart/" + regels + (q.length ? "?" + q.join("&") : ""); };
 
+  /* ---- eerlijk totaal (25 dec 2026): onderdelen, setkorting, verzending en btw zoals de kassa rekent. Tarieven: TARIEF in pakketten.py ----
+     Shopify rondt de setkorting per stuk naar beneden af op hele centen en de btw per regel; hier hetzelfde, dus gelijk tot op de cent. */
+  var TAR = window.LP_TARIEF || {};
+  function som(rows) { /* rows: [{sku, q, p (prijs of null), v (verzendklasse)}] */
+    var n = {}, masten = 0, lampen = 0, kast = 0, S = TAR.set || { sku: [], arm: [], pct: 0, max: 0 }, m4 = 0, m6 = 0, adap = false, rest = false, r = { som: 0, korting: 0, ship: 0, btw: 0, delen: [], vraag: 0, groot: false, mastvracht: true };
+    rows.forEach(function (x) {
+      n[x.sku] = (n[x.sku] || 0) + x.q;
+      if (x.v === "m4") m4 += x.q; if (x.v === "m6") m6 += x.q;
+      if (S.arm.indexOf(x.sku) >= 0) lampen += x.q;
+      if (x.sku === "LP-NX101" || x.sku === "LP-NX102") kast += x.q;
+      if (x.q >= (/^m/.test(x.v || "") ? 20 : 100)) r.groot = true;
+    });
+    masten = m4 + m6; r.masten = masten;
+    r.set = masten > 0 && masten <= S.max && lampen >= masten && kast >= masten && (n["LP-NX106"] || 0) >= masten && (n["LP-NX103"] || 0) >= masten && (n["LP-NX107"] || 0) >= masten;
+    var kl = {};
+    rows.forEach(function (x) {
+      if (x.p == null) { r.vraag++; return; }
+      var c = Math.round(x.p * 100), k = r.set && S.sku.indexOf(x.sku) >= 0 ? Math.floor((c * S.pct + 0.001) / 100) : 0, regel = (c - k) * x.q;
+      r.som += c * x.q; r.korting += k * x.q; r.btw += Math.floor((regel * 21 + 50) / 100);
+      kl[x.v || "p"] = 1; if (S.sku.indexOf(x.sku) < 0) { if (x.sku === "LP-VI520") adap = true; else rest = true; }
+    });
+    if (kl.m4 || kl.m6) { if (m4 > 10 || m6 > 10) { r.mastvracht = false; r.groot = true; } else r.delen.push(["m", kl.m6 ? TAR.m6 : TAR.m4]); }
+    if (kl.p) r.delen.push(["p", TAR.p]);
+    if (kl.s) r.delen.push(["s", TAR.s]);
+    if (kl.k) r.delen.push(["k", r.som - r.korting >= TAR.kvrij * 100 ? 0 : TAR.k]); /* gratis zodra de hele wagen 200 euro is (gemeten 25 dec 2026) */
+    r.knoot = rest ? "o" : adap ? "a" : "";
+    r.delen.forEach(function (d) { r.ship += Math.round(d[1] * 100); });
+    r.btw += Math.floor((r.ship * 21 + 50) / 100);
+    r.ex = r.som - r.korting + r.ship; r.inc = r.ex + r.btw; r.code = r.set ? S.code : "";
+    return r;
+  }
+  var TT = { nl: { a: "Artikelen", k: "Setkorting 5%", v: "Verzending", ex: "Totaal excl. btw", b: "Btw 21%", inc: "Totaal incl. btw", m: "vrachtwagen voor de masten", p: "toebehoren en merkartikelen", s: "standaardassortiment", kk: "schakelmateriaal", vm: "vracht van de masten staat in uw offerte", ka: "geldt niet voor de mastadapter", ko: "geldt alleen voor de onderdelen van de set", vo: "Verzending overige artikelen", mv: "Vracht van de masten", mo: "in uw offerte", z: ", zonder vracht van de masten" },
+    en: { a: "Items", k: "Set discount 5%", v: "Shipping within the Netherlands", ex: "Total excl. VAT", b: "VAT 21%", inc: "Total incl. VAT", m: "truck for the columns", p: "accessories and brand items", s: "standard range", kk: "wiring accessories", vm: "column freight is stated in your quote", ka: "does not apply to the column adapter", ko: "applies to the set items only", vo: "Shipping of other items", mv: "Column freight", mo: "in your quote", z: ", without column freight" },
+    de: { a: "Artikel", k: "Set-Rabatt 5%", v: "Versand innerhalb der Niederlande", ex: "Gesamt zzgl. MwSt.", b: "MwSt. 21%", inc: "Gesamt inkl. MwSt.", m: "Lkw für die Masten", p: "Zubehör und Markenartikel", s: "Standardsortiment", kk: "Schaltermaterial", vm: "die Fracht der Masten steht in Ihrem Angebot", ka: "gilt nicht für den Mastadapter", ko: "gilt nur für die Teile des Sets", vo: "Versand der übrigen Artikel", mv: "Fracht der Masten", mo: "in Ihrem Angebot", z: ", ohne Fracht der Masten" } }[LANG];
+  function verzendTekst(r) { var l = { m: TT.m, p: TT.p, s: TT.s, k: TT.kk }, d = r.delen.filter(function (x) { return x[1] > 0; }).map(function (x) { return eur(x[1]) + " " + l[x[0]]; }); if (!r.mastvracht) d.push(TT.vm); return d.join(" + "); }
+  /* totaalblok voor lade, offerte, prijsopgave, pakketten en sets */
+  function totHtml(r, zonderShip) { /* zelfde blok als tot_html() in pakketten.py */
+    var x = function (k, a, b, c) { return '<div class="' + k + '"><span>' + a + (c ? "<small>" + c + "</small>" : "") + "</span><b>" + b + "</b></div>"; };
+    var kort = x("a", TT.a, eur(r.som / 100)) + (r.korting ? x("k", TT.k, "&minus; " + eur(r.korting / 100), r.knoot ? TT["k" + r.knoot] : "") : ""), det = r.delen.filter(function (d) { return d[1] > 0; }).length > 1 ? verzendTekst({ delen: r.delen, mastvracht: true }) : "", z = r.mastvracht ? "" : TT.z;
+    if (zonderShip) return kort + x("x", { nl: "Totaal excl. btw en verzending", en: "Total excl. VAT and shipping", de: "Gesamt zzgl. MwSt. und Versand" }[LANG], eur((r.som - r.korting) / 100));
+    return kort + (r.mastvracht ? x("v", TT.v, eur(r.ship / 100), det) : (r.ship ? x("v", TT.vo, eur(r.ship / 100), det) : "") + x("v vr", TT.mv, TT.mo)) + x("x", TT.ex + z, eur(r.ex / 100)) + x("b", TT.b, eur(r.btw / 100)) + x("i", TT.inc + z, eur(r.inc / 100));
+  }
+  /* straatlamp op een rechte mast zonder mastadapter: hoeveel adapters ontbreken er */
+  function adapterTekort(items) { var m = 0, l = 0, a = 0; items.forEach(function (i) { if (/^LP-TU10[1-4]$/.test(i.sku)) m += i.qty; if (/^LP-VI5(03|04|05|10)$/.test(i.sku)) l += i.qty; if (i.sku === "LP-VI520") a += i.qty; }); return Math.max(0, Math.min(m, l) - a); }
+  function rijen(items, by) { return items.filter(function (i) { return by[i.sku]; }).map(function (i) { var p = by[i.sku]; return { sku: i.sku, q: i.qty, p: p.p, v: p.v }; }); }
+  function lijstCode(items) { return items.map(function (i) { return i.sku + ":" + i.qty; }).join(","); }
+  function leesLijst(t) { var uit = [], zie = {}; String(t || "").toUpperCase().split(",").slice(0, 40).forEach(function (x) { if (!/^LP-[A-Z]{2}\d{3}:\d{1,4}$/.test(x)) return; var a = x.split(":"), q = parseInt(a[1], 10); if (!q || zie[a[0]]) return; zie[a[0]] = 1; uit.push({ sku: a[0], qty: q }); }); return uit; }
+  function passend(items, by) { return items.filter(function (i) { return by[i.sku]; }).map(function (i) { return { sku: i.sku, qty: norm(i.qty, by[i.sku].m) }; }); }
+  function kopieer(tekst, melding) {
+    var klaar = function () { toast(melding); }, oud = function () { var t = document.createElement("textarea"); t.value = tekst; t.style.cssText = "position:fixed;opacity:0;top:0"; document.body.appendChild(t); t.select(); try { if (document.execCommand("copy")) klaar(); else prompt("", tekst); } catch (e) { prompt("", tekst); } t.remove(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tekst).then(klaar, oud); else oud();
+  }
+  var LJ = { nl: { cp: "Kopieer link naar deze lijst", ok: "Link gekopieerd", po: "Maak prijsopgave", t: "Lijst uit uw link", vr: "Er staat al iets in uw winkelwagen. Wat wilt u met de lijst uit de link doen?", bij: "Toevoegen aan winkelwagen", ver: "Winkelwagen vervangen", nee: "Niets doen", weg: "Deze artikelen zijn niet meer leverbaar en zijn overgeslagen: " },
+    en: { cp: "Copy link to this list", ok: "Link copied", po: "Create price statement", t: "List from your link", vr: "There are already items in your cart. What would you like to do with the list from the link?", bij: "Add to cart", ver: "Replace cart", nee: "Do nothing", weg: "These items are no longer available and were skipped: " },
+    de: { cp: "Link zu dieser Liste kopieren", ok: "Link kopiert", po: "Preisaufstellung erstellen", t: "Liste aus Ihrem Link", vr: "In Ihrem Warenkorb liegen bereits Artikel. Was möchten Sie mit der Liste aus dem Link tun?", bij: "Zum Warenkorb hinzufügen", ver: "Warenkorb ersetzen", nee: "Nichts tun", weg: "Diese Artikel sind nicht mehr lieferbar und wurden übersprungen: " } }[LANG];
+  function lijstLink(items, pad) { return location.origin + P + (pad || "/offerte/") + "?lijst=" + lijstCode(items); }
+
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function eur(v) { return v == null ? T.req : new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" }).format(v); }
@@ -359,34 +416,35 @@
   try { if (/\/bedankt\/$/.test(location.pathname) && sessionStorage.getItem("lp-verstuurd")) { sessionStorage.removeItem("lp-verstuurd"); writeQ([]); } } catch (e) {}
 
   /* ---- winkelwagen-lade (17 dec 2026): zelfde lijst als /offerte/, met direct afrekenen via Shopify ---- */
-  var C = { nl: { t: "Winkelwagen", e: "Uw winkelwagen is nog leeg.", s: "Subtotaal", x: "excl. btw", v: "Verzendkosten en btw ziet u bij het afrekenen. Direct afrekenen kan voor levering in Nederland; voor andere landen vraagt u een offerte aan.", pay: "Afrekenen", q: "Als offerte aanvragen", big: "U bestelt een groot aantal. Vraag een projectprijs aan, u krijgt binnen 48 uur antwoord.", no: "Een van deze artikelen is alleen via een offerte te bestellen. U krijgt binnen 48 uur een prijs.", go: "Bekijk het assortiment", c: "Sluiten" },
-    en: { t: "Cart", e: "Your cart is still empty.", s: "Subtotal", x: "excl. VAT", v: "Shipping and VAT are shown at checkout. Direct checkout is available for delivery in the Netherlands; for other countries, request a quote.", pay: "Checkout", q: "Request as a quote", big: "You are ordering a large quantity. Request a project price, answer within 48 hours.", no: "One of these items can only be ordered through a quote. You get a price within 48 hours.", go: "Browse the range", c: "Close" },
-    de: { t: "Warenkorb", e: "Ihr Warenkorb ist noch leer.", s: "Zwischensumme", x: "zzgl. MwSt.", v: "Versand und MwSt. sehen Sie an der Kasse. Direkt bezahlen ist für Lieferung in die Niederlande möglich; für andere Länder fragen Sie bitte ein Angebot an.", pay: "Zur Kasse", q: "Als Angebot anfragen", big: "Sie bestellen eine große Menge. Fragen Sie einen Projektpreis an, Antwort innerhalb von 48 Stunden.", no: "Einer dieser Artikel ist nur über ein Angebot bestellbar. Sie erhalten innerhalb von 48 Stunden einen Preis.", go: "Sortiment ansehen", c: "Schließen" } }[LANG];
+  var C = { nl: { t: "Winkelwagen", e: "Uw winkelwagen is nog leeg.", s: "Subtotaal", x: "excl. btw", v: "Direct afrekenen kan voor levering in Nederland; voor andere landen vraagt u een offerte aan.", pay: "Afrekenen", q: "Als offerte aanvragen", big: "U bestelt een groot aantal. Vraag een projectprijs aan, u krijgt binnen 48 uur antwoord.", no: "Een van deze artikelen is alleen via een offerte te bestellen. U krijgt binnen 48 uur een prijs.", go: "Bekijk het assortiment", c: "Sluiten" },
+    en: { t: "Cart", e: "Your cart is still empty.", s: "Subtotal", x: "excl. VAT", v: "Direct checkout is available for delivery in the Netherlands; for other countries, request a quote.", pay: "Checkout", q: "Request as a quote", big: "You are ordering a large quantity. Request a project price, answer within 48 hours.", no: "One of these items can only be ordered through a quote. You get a price within 48 hours.", go: "Browse the range", c: "Close" },
+    de: { t: "Warenkorb", e: "Ihr Warenkorb ist noch leer.", s: "Zwischensumme", x: "zzgl. MwSt.", v: "Direkt bezahlen ist für Lieferung in die Niederlande möglich; für andere Länder fragen Sie bitte ein Angebot an.", pay: "Zur Kasse", q: "Als Angebot anfragen", big: "Sie bestellen eine große Menge. Fragen Sie einen Projektpreis an, Antwort innerhalb von 48 Stunden.", no: "Einer dieser Artikel ist nur über ein Angebot bestellbar. Sie erhalten innerhalb von 48 Stunden einen Preis.", go: "Sortiment ansehen", c: "Schließen" } }[LANG];
   var cartEl = null, cartBack = null;
   function cartDraw() {
     if (!cartEl) return;
     byIndex(function (by) {
-      var rows = readQ().filter(function (i) { return by[i.sku]; }), sum = 0, m4 = 0, m6 = 0, big = false, all = true;
-      rows.forEach(function (i) { var p = by[i.sku]; if (p.p != null) sum += p.p * i.qty; if (!VARIANTS[i.sku]) all = false; if (i.qty >= (isMast(p) ? 20 : 100)) big = true; if (/^LP-TU10[12]$/.test(i.sku)) m4 += i.qty; if (/^LP-TU10[34]$/.test(i.sku)) m6 += i.qty; });
-      if (m4 > 10 || m6 > 10) big = true;
+      var rows = readQ().filter(function (i) { return by[i.sku]; }), R = som(rijen(rows, by)), big = R.groot, all = true;
+      rows.forEach(function (i) { if (!VARIANTS[i.sku]) all = false; });
       var ok = rows.length && all && !big;
       $(".cd-list", cartEl).innerHTML = rows.length ? rows.map(function (i) { var p = by[i.sku];
         return '<div class="cd-row"><img src="' + (p.i ? "/img/p/" + p.i : "/img/blank.svg") + '" alt="" width="56" height="56"><div><a href="' + url(p) + '">' + esc(name(p)) + "</a><small>" + (p.p != null ? eur(p.p) + " " + (p.u === "set" ? T.set : T.each) : T.req) + '</small></div><input type="number" min="' + p.m + '" step="' + (p.m > 1 ? p.m : 1) + '" value="' + i.qty + '" data-sku="' + p.sku + '" data-m="' + p.m + '" aria-label="' + esc(name(p)) + '"><b>' + (p.p != null ? eur(p.p * i.qty) : T.req) + '</b><button type="button" class="cd-rm" data-sku="' + p.sku + '" aria-label="' + T.rm + '">&times;</button></div>'; }).join("")
         : '<div class="cd-empty"><p>' + C.e + '</p><a class="btn" href="' + P + '/assortiment/">' + C.go + "</a></div>";
       $(".cd-foot", cartEl).hidden = !rows.length;
-      $(".cd-sum", cartEl).textContent = eur(sum);
+      $(".cd-tot", cartEl).innerHTML = totHtml(R);
       var msg = $(".cd-msg", cartEl); msg.hidden = !rows.length || ok; msg.textContent = big ? C.big : C.no;
-      var pay = $(".cd-pay", cartEl); pay.hidden = !ok; $(".cd-foot>small", cartEl).hidden = !ok; pay.href = kassa(rows.map(function (i) { return VARIANTS[i.sku] + ":" + i.qty; }).join(","));
+      var pay = $(".cd-pay", cartEl); pay.hidden = !ok; $(".cd-foot>small", cartEl).hidden = !ok; pay.href = kassa(rows.map(function (i) { return VARIANTS[i.sku] + ":" + i.qty; }).join(","), R.code);
+      $(".cd-po", cartEl).href = P + "/prijsopgave/";
       var q = $(".cd-quote", cartEl); q.href = P + "/offerte/" + (big ? "?project=1" : ""); q.classList.toggle("btn-buy", !ok);
     });
   }
   function cartOpen(on) {
     if (on && !cartEl) {
       cartEl = document.createElement("div"); cartEl.className = "cd";
-      cartEl.innerHTML = '<div class="cd-scrim"></div><div class="cd-panel" role="dialog" aria-modal="true" aria-label="' + C.t + '"><div class="cd-head"><b>' + C.t + '</b><button type="button" class="cd-x" aria-label="' + C.c + '">&times;</button></div><div class="cd-list"></div><div class="cd-foot"><p class="cd-msg" hidden></p><div class="cd-tot"><span>' + C.s + " <small>" + C.x + '</small></span><b class="cd-sum"></b></div><a class="btn btn-buy cd-pay" href="#" data-umami-event="afrekenen-lade">' + C.pay + '</a><a class="btn cd-quote" href="#">' + C.q + "</a><small>" + C.v + "</small></div></div>";
+      cartEl.innerHTML = '<div class="cd-scrim"></div><div class="cd-panel" role="dialog" aria-modal="true" aria-label="' + C.t + '"><div class="cd-head"><b>' + C.t + '</b><button type="button" class="cd-x" aria-label="' + C.c + '">&times;</button></div><div class="cd-list"></div><div class="cd-foot"><p class="cd-msg" hidden></p><div class="cd-tot tt"></div><a class="btn btn-buy cd-pay" href="#" data-umami-event="afrekenen-lade">' + C.pay + '</a><a class="btn cd-po" href="#" data-umami-event="prijsopgave-klik" data-umami-event-plek="lade">' + LJ.po + '</a><a class="btn cd-quote" href="#">' + C.q + '</a><button type="button" class="cd-link">' + LJ.cp + "</button><small>" + C.v + "</small></div></div>";
       document.body.appendChild(cartEl);
       cartEl.addEventListener("click", function (e) {
         if (e.target.closest(".cd-x") || e.target.classList.contains("cd-scrim")) return cartOpen(false);
+        if (e.target.closest(".cd-link")) { meld("lijst-link", { plek: "lade" }); return kopieer(lijstLink(readQ()), LJ.ok); }
         var rm = e.target.closest(".cd-rm"); if (rm) { writeQ(readQ().filter(function (i) { return i.sku !== rm.getAttribute("data-sku"); })); cartDraw(); }
       });
       cartEl.addEventListener("change", function (e) { var s = e.target.getAttribute("data-sku"); if (!s) return; var v = norm(e.target.value, parseInt(e.target.getAttribute("data-m"), 10) || 1); writeQ(readQ().map(function (i) { return i.sku === s ? { sku: s, qty: v } : i; })); cartDraw(); });
@@ -447,7 +505,9 @@
       var go = function (B) {
         var have = {}; rows.forEach(function (r) { have[r.sku] = r.qty; });
         var out = [], seen = {};
+        var at = adapterTekort(rows);
         var push = function (sku, qty) { if (!have[sku] && !seen[sku] && by[sku]) { seen[sku] = 1; out.push(miniHtml(by[sku], qty)); } };
+        if (at) push("LP-VI520", at);
         rows.forEach(function (r) {
           var b = B[r.sku]; if (!b) return;
           if (b.lum && !rows.some(function (x) { return B[x.sku] && B[x.sku].mast; })) b.lum.slice(0, 2).forEach(function (s) { push(s, r.qty); });
@@ -472,24 +532,24 @@
         var opm = $("#f5"); if (wantProj && opm && !opm.value) opm.value = T.note;
         if (opm && !opm.value && new URLSearchParams(location.search).get("set") === "1") opm.value = { nl: "Lichtpunt-set(s): graag met setkorting.", en: "Lighting point set(s): please apply the set discount.", de: "Lichtpunkt-Set(s): bitte mit Set-Rabatt." }[LANG];
         suggest(rows, by);
-        var total = 0, lines = [];
+        var lines = [];
         list.innerHTML = rows.map(function (i) {
-          var p = by[i.sku], line = p.p != null ? p.p * i.qty : null; if (line) total += line;
+          var p = by[i.sku], line = p.p != null ? p.p * i.qty : null;
           lines.push(i.qty + "x " + nr(p) + " " + name(p) + (p.p != null ? " (" + eur(p.p) + ")" : " (" + T.req + ")"));
           return '<div class="qrow"><img src="' + (p.i ? "/img/p/" + p.i : "/img/blank.svg") + '" alt=""><div><a class="name" href="' + url(p) + '">' + esc(name(p)) + '</a><small>' + esc(nr(p)) + " · " + (p.p != null ? eur(p.p) + " " + (p.u === "set" ? T.set : T.each) : T.req) + '</small></div><input type="number" min="' + p.m + '" step="' + (p.m > 1 ? p.m : 1) + '" value="' + i.qty + '" data-sku="' + p.sku + '" aria-label="Aantal"><div class="line">' + (line != null ? eur(line) : T.req) + '</div><button class="rm" data-sku="' + p.sku + '" aria-label="' + T.rm + '">&times;</button></div>';
         }).join("");
-        tot.textContent = eur(total);
+        var R = som(rijen(rows, by)); tot.innerHTML = totHtml(R);
         if (hidden) hidden.value = lines.join("\n");
-        if (totIn) totIn.value = eur(total) + ({ nl: " excl. btw", en: " excl. VAT", de: " zzgl. MwSt." }[LANG]);
+        if (totIn) totIn.value = eur(R.ex / 100) + ({ nl: " excl. btw, inclusief verzending ", en: " excl. VAT, including shipping ", de: " zzgl. MwSt., inklusive Versand " }[LANG]) + eur(R.ship / 100) + (R.korting ? " (" + TT.k + ": " + eur(R.korting / 100) + ")" : "") + (R.mastvracht ? "" : ", " + TT.vm);
         var ids = rows.filter(function (i) { return VARIANTS[i.sku]; }).map(function (i) { return VARIANTS[i.sku] + ":" + i.qty; });
-        var m4 = 0, m6 = 0; rows.forEach(function (i) { if (/^LP-TU10[12]$/.test(i.sku)) m4 += i.qty; if (/^LP-TU10[34]$/.test(i.sku)) m6 += i.qty; });
-        var allOk = ids.length === rows.length && !big && m4 <= 10 && m6 <= 10; // verzending masten: 170/210 euro per zending van 1 t/m 10 (26 nov 2026)
-        var co = $("#q-checkout"); if (co) { co.hidden = !allOk; co.href = kassa(ids.join(",")); }
+        var allOk = ids.length === rows.length && !R.groot; // verzending masten: 170/210 euro per zending van 1 t/m 10 (26 nov 2026)
+        var co = $("#q-checkout"); if (co) { co.hidden = !allOk; co.href = kassa(ids.join(","), R.code); }
         var cn = $("#q-chk-note"); if (cn) cn.hidden = allOk || !ids.length;
         $$("input[data-sku]", list).forEach(function (inp) { inp.addEventListener("change", function () { var v = norm(inp.value, by[inp.getAttribute("data-sku")].m); writeQ(readQ().map(function (x) { return x.sku === inp.getAttribute("data-sku") ? { sku: x.sku, qty: v } : x; })); draw(); }); });
         $$(".rm", list).forEach(function (b) { b.addEventListener("click", function () { writeQ(readQ().filter(function (x) { return x.sku !== b.getAttribute("data-sku"); })); draw(); }); });
       });
     };
+    var ql = $("#q-link"); if (ql) ql.addEventListener("click", function () { meld("lijst-link", { plek: "offerte" }); kopieer(lijstLink(readQ()), LJ.ok); });
     var clear = $("#qclear"); if (clear) clear.addEventListener("click", function () { if (confirm(clear.getAttribute("data-confirm") || "?")) { writeQ([]); draw(); } });
     var pjb = $("#q-project-btn"); if (pjb) pjb.addEventListener("click", function () { var f = $("#f1"); if (f) f.focus(); });
     window.__qdraw = draw;
@@ -498,6 +558,192 @@
     draw();
     if (form) form.addEventListener("submit", function () { try { sessionStorage.setItem("lp-verstuurd", "1"); } catch (e) {} });
   }
+  /* ---- lijst uit een link (?lijst=LP-TU103:4,LP-VI504:4) in de winkelwagen zetten (25 dec 2026) ---- */
+  (function () {
+    var q = new URLSearchParams(location.search).get("lijst"); if (!q || $("#po")) return;
+    var schoon = function () { try { var u = new URL(location.href); u.searchParams.delete("lijst"); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) {} };
+    var gevraagd = leesLijst(q); if (!gevraagd.length) { schoon(); return; }
+    byIndex(function (by) {
+      var nieuw = passend(gevraagd, by), weg = gevraagd.filter(function (i) { return !by[i.sku]; }).map(function (i) { return i.sku; });
+      schoon(); if (weg.length) toast(LJ.weg + weg.join(", ")); if (!nieuw.length) return;
+      var toon = function () { badge(); if ($("#offerte")) { if (window.__qdraw) window.__qdraw(); } else cartOpen(true); };
+      var oud = readQ().filter(function (i) { return by[i.sku]; });
+      if (!oud.length || lijstCode(oud) === lijstCode(nieuw)) { writeQ(nieuw); toon(); return; }
+      var d = document.createElement("div"); d.className = "lm";
+      d.innerHTML = '<div class="lm-box" role="dialog" aria-modal="true" aria-label="' + LJ.t + '"><b>' + LJ.t + "</b><p>" + LJ.vr + "</p><ul>" + nieuw.slice(0, 6).map(function (i) { return "<li>" + i.qty + " &times; " + esc(name(by[i.sku])) + "</li>"; }).join("") + (nieuw.length > 6 ? "<li>+ " + (nieuw.length - 6) + "</li>" : "") + '</ul><button type="button" class="btn btn-buy" data-k="bij">' + LJ.bij + '</button><button type="button" class="btn" data-k="ver">' + LJ.ver + '</button><button type="button" class="lm-nee" data-k="nee">' + LJ.nee + "</button></div>";
+      document.body.appendChild(d); $("button", d).focus();
+      d.addEventListener("click", function (e) {
+        var k = e.target === d ? "nee" : e.target.getAttribute("data-k"); if (!k) return; d.remove();
+        if (k === "nee") return;
+        if (k === "ver") writeQ(nieuw); else { var it = readQ(); nieuw.forEach(function (n) { var ex = it.filter(function (i) { return i.sku === n.sku; })[0]; if (ex) ex.qty += n.qty; else it.push(n); }); writeQ(it); }
+        toon();
+      });
+      document.addEventListener("keydown", function f(e) { if (e.key === "Escape") { d.remove(); document.removeEventListener("keydown", f); } });
+    });
+  })();
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".lijst-add"); if (!b) return;
+    e.preventDefault(); var l = leesLijst(b.getAttribute("data-lijst")); if (!l.length) return;
+    meld("pakket-add", { pakket: b.getAttribute("data-pakket") || "", taal: LANG });
+    byIndex(function (by) { var it = readQ(); passend(l, by).forEach(function (n) { var ex = it.filter(function (i) { return i.sku === n.sku; })[0]; if (ex) ex.qty += n.qty; else it.push(n); }); writeQ(it); if ($("#offerte")) { if (window.__qdraw) window.__qdraw(); } else cartOpen(true); });
+  });
+
+  /* ---- mijn lijsten: bewaard in deze browser ---- */
+  (function () {
+    var box = $("#mijn-lijsten"); if (!box) return;
+    var K = "lp-lijsten", ML = { nl: { n: "Naam van de lijst, bv. Rijbak Jansen", s: "Winkelwagen bewaren", l: "In winkelwagen", w: "Verwijder", ok: "Lijst bewaard", leeg: "Uw winkelwagen is nog leeg", r: "regels", geen: "U heeft nog geen lijsten bewaard." }, en: { n: "Name of the list, e.g. Arena Jones", s: "Save cart", l: "Add to cart", w: "Remove", ok: "List saved", leeg: "Your cart is still empty", r: "lines", geen: "You have not saved any lists yet." }, de: { n: "Name der Liste, z. B. Reitplatz Meier", s: "Warenkorb speichern", l: "In den Warenkorb", w: "Entfernen", ok: "Liste gespeichert", leeg: "Ihr Warenkorb ist noch leer", r: "Zeilen", geen: "Sie haben noch keine Listen gespeichert." } }[LANG];
+    var lees = function () { try { var x = JSON.parse(localStorage.getItem(K) || "[]"); return Array.isArray(x) ? x : []; } catch (e) { return []; } }, schrijf = function (x) { try { localStorage.setItem(K, JSON.stringify(x.slice(0, 30))); } catch (e) {} };
+    var teken = function () {
+      var x = lees();
+      box.innerHTML = '<div class="ml-nieuw"><input id="ml-naam" maxlength="60" placeholder="' + ML.n + '" aria-label="' + ML.n + '"><button type="button" class="btn btn-sm" id="ml-ok">' + ML.s + "</button></div>" + (x.length ? "<ul>" + x.map(function (l, i) { return "<li><span><b>" + esc(l.n) + "</b><small>" + esc(l.d || "") + " · " + leesLijst(l.l).length + " " + ML.r + '</small></span><button type="button" class="btn btn-sm lijst-add" data-pakket="mijn-lijst" data-lijst="' + esc(l.l) + '">' + ML.l + '</button><a class="btn btn-sm" href="' + P + "/prijsopgave/?lijst=" + esc(l.l) + '">' + LJ.po + '</a><button type="button" class="ml-weg" data-i="' + i + '" aria-label="' + ML.w + '">&times;</button></li>'; }).join("") + "</ul>" : '<p class="muted">' + ML.geen + "</p>");
+    };
+    box.addEventListener("click", function (e) {
+      if (e.target.id === "ml-ok") { var q = readQ(), n = ($("#ml-naam").value || "").trim(); if (!q.length) return toast(ML.leeg); if (!n) { $("#ml-naam").focus(); return; } var x = lees().filter(function (l) { return l.n !== n; }); x.unshift({ n: n, l: lijstCode(q), d: new Date().toLocaleDateString(LANG === "en" ? "en-GB" : LANG === "de" ? "de-DE" : "nl-NL") }); schrijf(x); meld("lijst-bewaard", {}); toast(ML.ok); teken(); }
+      if (e.target.classList.contains("ml-weg")) { var y = lees(); y.splice(parseInt(e.target.getAttribute("data-i"), 10), 1); schrijf(y); teken(); }
+    });
+    teken();
+  })();
+
+  /* ---- prijsopgave (25 dec 2026) ---- */
+  (function () {
+    var po = $("#po"); if (!po) return;
+    var X = JSON.parse(po.getAttribute("data-lab")), qs = new URLSearchParams(location.search), K = "lp-prijs", form = $("#po-form");
+    var bewaard = {}; try { bewaard = JSON.parse(localStorage.getItem(K) || "{}") || {}; } catch (e) {}
+    var uitLink = leesLijst(qs.get("lijst")), basis = uitLink.length ? uitLink : readQ(), eigen = !uitLink.length;
+    var datum = function (d) { return d.toLocaleDateString(LANG === "en" ? "en-GB" : LANG === "de" ? "de-DE" : "nl-NL", { day: "numeric", month: "long", year: "numeric" }); };
+    var twee = function (n) { return ("0" + n).slice(-2); };
+    var maakNr = function () { var a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s = "", d = new Date(), r = new Uint32Array(4); if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(r); else for (var j = 0; j < 4; j++) r[j] = Math.random() * 1e9; for (var i = 0; i < 4; i++) s += a[r[i] % a.length]; return "LP-" + d.getFullYear() + twee(d.getMonth() + 1) + twee(d.getDate()) + "-" + s; };
+    var nrDatum = function (n) { var m = /^LP-(20\d\d)(\d\d)(\d\d)-[A-HJ-NP-Z2-9]{4}$/.exec(n || ""); if (!m) return null; var d = new Date(+m[1], +m[2] - 1, +m[3]); return isNaN(d) || d.getMonth() !== +m[2] - 1 || d > new Date() ? null : d; };
+    var geldigTot = function (d) { var e = new Date(d); e.setDate(e.getDate() + 14); return e; }, voorbij = function (d) { var e = geldigTot(d); e.setHours(23, 59, 59); return e < new Date(); };
+    byIndex(function (by) {
+      var items = passend(basis, by), weg = basis.filter(function (i) { return !by[i.sku]; }).map(function (i) { return i.sku; });
+      $("#po-laden").hidden = true;
+      if (!items.length) { $("#po-leeg").hidden = false; if (weg.length) { $("#po-leegm").hidden = false; $("#po-leegm").textContent = X.wegalles.replace("{l}", weg.join(", ")); $("#po-leeg .empty").hidden = true; } return; }
+      po.hidden = false;
+      var nr, dat, melding = [], linkNr = qs.get("nr"), ld = nrDatum(linkNr), code0 = lijstCode(items);
+      if (ld && !voorbij(ld)) { nr = linkNr; dat = ld; }
+      else {
+        if (ld) melding.push(X.verlopen.replace("{nr}", linkNr).replace("{d}", datum(geldigTot(ld))));
+        var bd = nrDatum(bewaard.nr); if (bewaard.lijst === code0 && bd && !voorbij(bd)) { nr = bewaard.nr; dat = bd; } else { nr = maakNr(); dat = nrDatum(nr) || new Date(); }
+      }
+      if (weg.length) melding.push(LJ.weg + weg.join(", "));
+      var bewaar = function () { var v = {}; $$("[data-f]", form).forEach(function (i) { v[i.getAttribute("data-f")] = i.value; }); try { localStorage.setItem(K, JSON.stringify({ nr: nr, lijst: lijstCode(items), v: v })); } catch (e) {} };
+      if (bewaard.v) $$("[data-f]", form).forEach(function (i) { var w = bewaard.v[i.getAttribute("data-f")]; if (w && i.getAttribute("data-f") !== "land") i.value = w; });
+      if (qs.get("ref") && !$("#po-ref").value) $("#po-ref").value = qs.get("ref").slice(0, 80);
+      var land = $("#po-land");
+      var link = function () { var R = som(rijen(items, by)); return location.origin + P + "/prijsopgave/?lijst=" + lijstCode(items) + "&nr=" + nr + "&t=" + R.ex; };
+      var teken = function () {
+        var R = som(rijen(items, by)), nl = land.value === "NL", vast = R.vraag === 0, bestel = nl && vast && R.mastvracht && !R.groot;
+        var t0 = parseInt(qs.get("t"), 10), m2 = melding.slice();
+        if (nr === linkNr && nl && t0 && t0 !== R.ex && lijstCode(items) === code0) m2.push(X.anders.replace("{o}", eur(t0 / 100)).replace("{n}", eur(R.ex / 100)));
+        var mb = $("#po-melding"); mb.hidden = !m2.length; mb.innerHTML = m2.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("");
+        $("#po-nr").textContent = nr; $("#po-dat").textContent = datum(dat); $("#po-tot").textContent = datum(geldigTot(dat));
+        var g = function (id) { return ($("#po-" + id).value || "").trim(); }, voor = [g("bedrijf"), g("naam"), g("straat"), [g("postcode"), g("plaats")].filter(Boolean).join(" "), nl ? "" : land.options[land.selectedIndex].text].filter(Boolean);
+        $("#po-voor").innerHTML = voor.length ? voor.map(esc).join("<br>") : '<span class="po-hint">' + X.voorleeg + "</span>";
+        $("#po-refr").hidden = !g("ref"); $("#po-refv").textContent = g("ref");
+        $("#po-rijen").innerHTML = items.filter(function (i) { return by[i.sku].p != null; }).map(function (i) { var p = by[i.sku];
+          return '<tr><td class="f"><img src="' + (p.i ? "/img/p/" + p.i : "/img/blank.svg") + '" alt="" width="52" height="52"></td><td class="n"><a href="' + url(p) + '">' + esc(name(p)) + "</a><small>" + X.art + " " + esc(nr2(p)) + '</small><small class="ps">' + eur(p.p) + " " + X.stuk + '</small></td><td class="q"><input type="number" min="' + p.m + '" step="' + (p.m > 1 ? p.m : 1) + '" value="' + i.qty + '" data-sku="' + p.sku + '" aria-label="' + X.aantal + ": " + esc(name(p)) + '"><span>' + i.qty + '</span></td><td class="s">' + eur(p.p) + '</td><td class="r">' + eur(p.p * i.qty) + "</td></tr>"; }).join("");
+        var vr = items.filter(function (i) { return by[i.sku].p == null; }), vb = $("#po-vraag"); vb.hidden = !vr.length;
+        vb.innerHTML = vr.length ? "<b>" + X.vraag + "</b><ul>" + vr.map(function (i) { return "<li>" + i.qty + " &times; " + esc(name(by[i.sku])) + " (" + esc(nr2(by[i.sku])) + ")</li>"; }).join("") + "</ul>" : "";
+        $("#po-totaal").innerHTML = totHtml(R, !nl);
+        $("#po-lev").textContent = !nl ? X.buiten : R.masten ? (R.mastvracht ? X.levmast : X.mastveel) : X.lev;
+        $("#po-niet").hidden = !R.masten;
+        $("#po-groot").hidden = !(R.groot || R.som - R.korting >= 250000 || R.masten >= 20);
+        var ids = items.map(function (i) { return VARIANTS[i.sku] ? VARIANTS[i.sku] + ":" + i.qty : null; }), kan = bestel && ids.every(Boolean), pay = $("#po-pay");
+        [pay, $("#po-pay2")].forEach(function (a) { a.hidden = !kan; if (kan) a.href = kassa(ids.join(","), R.code); });
+        $("#po-akkoord").hidden = !bestel; $("#po-akkoord").disabled = !bestel; $("#po-akuitleg").hidden = !bestel;
+        var vr0 = !nl || !R.mastvracht, ga = $("#po-geenak"); ga.hidden = bestel; ga.textContent = vr0 || !vast ? X.gmet.replace("{w}", X.gw[vr0 && !vast ? 2 : vr0 ? 0 : 1]) : X.ggroot;
+        var at = adapterTekort(items), ab = $("#po-adap"); ab.hidden = !at; if (at) { $("span", ab).textContent = X.adap; $("button", ab).textContent = at === 1 ? X.adap1 : X.adapk.replace("{n}", at); }
+        /* taalkeuze houdt de lijst vast */
+        $$('a[href^="/prijsopgave/"],a[href^="/en/prijsopgave/"],a[href^="/de/prijsopgave/"]').forEach(function (a) { if (!a._u) a._u = a.getAttribute("href").split("?")[0]; if (a._u === P + "/prijsopgave/") return; a.setAttribute("href", a._u + (eigen ? "" : "?lijst=" + lijstCode(items) + "&nr=" + nr + "&t=" + R.ex)); });
+        $("#po-kop").textContent = nl ? eur(R.ex / 100) : eur((R.som - R.korting) / 100); $("#po-kopi").textContent = nl ? (R.mastvracht ? X.incl : X.inclmast).replace("{i}", eur(R.inc / 100)) : X.buitenkort;
+        var regels = items.map(function (i) { var p = by[i.sku]; return i.qty + "x " + nr2(p) + " " + p.nl + (p.p != null ? " (" + eur(p.p) + ")" : " (op aanvraag)"); }), d1 = "", d2 = "";
+        regels.forEach(function (x) { if (!d2 && (d1 + x).length < 2800) d1 += x + "\n"; else d2 += x + "\n"; });
+        $("#po-artikelen").value = d1.trim(); var h2 = $("#po-artikelen2"); h2.value = d2.trim(); h2.disabled = !d2;
+        $("#po-totaalv").value = (nl ? "Totaal excl. btw " + eur(R.ex / 100) + ", btw " + eur(R.btw / 100) + ", incl. btw " + eur(R.inc / 100) + ", waarvan verzending " + eur(R.ship / 100) : "Totaal excl. btw en verzending " + eur((R.som - R.korting) / 100)) + (R.korting ? ", setkorting " + eur(R.korting / 100) : "") + (R.mastvracht ? "" : ", vracht masten nog te bepalen");
+        $("#po-nummerv").value = nr; $("#po-linkv").value = link();
+      };
+      var nieuw = function () { nr = maakNr(); dat = nrDatum(nr) || new Date(); melding = []; if (eigen) writeQ(items); teken(); bewaar(); };
+      $("#po-rijen").addEventListener("change", function (e) {
+        var s = e.target.getAttribute("data-sku"); if (!s) return; var v = parseInt(e.target.value, 10);
+        items = v === 0 ? items.filter(function (i) { return i.sku !== s; }) : items.map(function (i) { return i.sku === s ? { sku: s, qty: norm(v, by[s].m) } : i; });
+        if (!items.length) { location.href = P + "/prijsopgave/"; return; }
+        nieuw();
+      });
+      $("#po-adap button").addEventListener("click", function () {
+        var at = adapterTekort(items), ex = items.filter(function (i) { return i.sku === "LP-VI520"; })[0]; if (!at) return;
+        if (ex) ex.qty += at; else { var plek = items.map(function (i) { return /^LP-VI5/.test(i.sku); }).lastIndexOf(true); items = items.slice(0, plek + 1).concat([{ sku: "LP-VI520", qty: at }], items.slice(plek + 1)); }
+        nieuw();
+      });
+      /* Enter in een veld verstuurt niets: alleen een klik op een knop doet dat */
+      form.addEventListener("keydown", function (e) { if (e.key === "Enter" && /^(INPUT|SELECT)$/.test(e.target.tagName)) e.preventDefault(); });
+      $("#po-wis").addEventListener("click", function () { $$("[data-f]", form).forEach(function (i) { i.value = i.tagName === "SELECT" ? "NL" : ""; }); $("#po-opm").value = ""; teken(); bewaar(); toast(X.gewist); });
+      form.addEventListener("input", function () { teken(); bewaar(); });
+      $("#po-print").addEventListener("click", function () { meld("prijsopgave-druk", { taal: LANG }); var t = document.title; document.title = nr + " Lichtplein"; window.print(); setTimeout(function () { document.title = t; }, 1500); });
+      $("#po-link").addEventListener("click", function () { meld("lijst-link", { plek: "prijsopgave" }); kopieer(link(), LJ.ok); });
+      $("#po-wagen").hidden = eigen; $("#po-wagen").addEventListener("click", function () { writeQ(items); eigen = true; this.hidden = true; cartOpen(true); });
+      $$("[data-soort]", form).forEach(function (b) { b.addEventListener("click", function () {
+        var s = b.getAttribute("data-soort"), ak = s === "akkoord", groot = !$("#po-groot").hidden;
+        $$("[data-ak]", form).forEach(function (i) { i.required = ak; });
+        $("#po-aanvraag").value = (ak ? "Akkoord op prijsopgave " : groot ? "Projectprijs gevraagd bij prijsopgave " : "Offerte op naam gevraagd bij prijsopgave ") + nr;
+        form.querySelector('[name="_subject"]').value = (ak ? "Bestelling op factuur " : groot ? "Projectprijs " : "Offerte ") + nr + " via lichtplein.nl";
+      }); });
+      form.addEventListener("submit", function () { if (!$("#po-aanvraag").value) $("#po-aanvraag").value = "Offerte op naam gevraagd bij prijsopgave " + nr; bewaar(); try { if (eigen) sessionStorage.setItem("lp-verstuurd", "1"); } catch (e) {} meld(/^Akkoord/.test($("#po-aanvraag").value) ? "prijsopgave-akkoord" : "prijsopgave-offerte", { taal: LANG }); });
+      teken(); bewaar(); meld("prijsopgave-maak", { taal: LANG, bron: eigen ? "winkelwagen" : "link" });
+    });
+    function nr2(p) { return p.c || p.sku; }
+  })();
+
+  /* ---- projectpakketten: maat, uitvoering en aantal kiezen (25 dec 2026) ---- */
+  (function () {
+    var D = window.LP_PAK, box = $("#pak"); if (!D || !box) return;
+    var keus = D.begin.slice(), n = D.n ? D.n.begin : 1, m2 = D.m2 ? D.m2.begin : 0;
+    var teken = function () {
+      var V = D.v[keus.join("|")]; if (!V) { /* combinatie bestaat niet: eerste passende bij de laatste keuze */ return; }
+      var lijst = V.l.map(function (x) { return { sku: x[0], qty: x[1] * n }; });
+      $$("[data-dim]", box).forEach(function (b) { var on = keus[+b.getAttribute("data-dim")] === b.getAttribute("data-w"); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+      var veel = D.n && n > D.n.max, R = som(lijst.map(function (i) { var it = D.items[i.sku]; return { sku: i.sku, q: i.qty, p: it.p, v: it.v }; }));
+      $("#pak-rijen").innerHTML = lijst.map(function (i) { var it = D.items[i.sku]; return "<tr><td>" + i.qty + "&times;</td><td><a href=\"" + it.u + "\">" + esc(it.n) + "</a><small>" + esc(it.c) + "</small></td><td>" + eur(it.p * i.qty) + "</td></tr>"; }).join("");
+      $("#pak-tot").innerHTML = totHtml(R);
+      var h = $("#pak-kop"); if (h) h.textContent = D.n ? n + " " + (n === 1 ? V.t1 : V.t) : V.t;
+      var lx = $("#pak-lux"); if (lx) { var opp = D.m2 ? m2 : V.m2; lx.innerHTML = D.pad ? D.pad.replace("{a}", n * V.af[0]).replace("{b}", n * V.af[1]).replace("{c}", V.af[0]).replace("{d}", V.af[1]) : V.lm && opp ? D.lux.replace("{x}", Math.round(V.lm * n * D.f / opp)).replace("{m}", new Intl.NumberFormat(LANG === "en" ? "en-GB" : "nl-NL").format(opp)) : ""; }
+      var nt = $("#pak-noot"); if (nt) { nt.innerHTML = V.noot || ""; nt.hidden = !V.noot; }
+      if (D.n) { $("#pak-n").value = n; $$("[data-n]", box).forEach(function (b) { b.classList.toggle("on", +b.getAttribute("data-n") === n); }); }
+      var pl = $("#pak-plan"); if (pl) { var s = D.plan && D.plan[V.pl || Math.min(n, D.n.max)]; if (s) pl.innerHTML = s; }
+      $("#pak-veel").hidden = !veel;
+      var add = $("#pak-add"); add.setAttribute("data-lijst", lijstCode(lijst)); add.setAttribute("data-pakket", D.id);
+      $("#pak-po").href = P + "/prijsopgave/?lijst=" + lijstCode(lijst); $("#pak-po").classList.toggle("btn-buy", !!veel);
+    };
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-dim],[data-n],[data-stap]"); if (!b) return;
+      if (b.hasAttribute("data-dim")) keus[+b.getAttribute("data-dim")] = b.getAttribute("data-w");
+      else if (b.hasAttribute("data-n")) n = +b.getAttribute("data-n");
+      else n = Math.max(1, n + +b.getAttribute("data-stap"));
+      teken();
+    });
+    var ni = $("#pak-n"); if (ni) ni.addEventListener("change", function () { n = Math.min(999, Math.max(1, parseInt(ni.value, 10) || 1)); teken(); });
+    var mi = $("#pak-m2"); if (mi) mi.addEventListener("input", function () { m2 = Math.max(0, parseInt(mi.value, 10) || 0); teken(); });
+    teken();
+  })();
+
+  /* ---- /masten/: hoogte en kleur kiezen in het eerste scherm ---- */
+  (function () {
+    var D = window.LP_MAST, box = $("#mk"); if (!D || !box) return;
+    var h = "6", k = "b", n = 1, inp = $("#mk-n");
+    var teken = function () {
+      var it = D[h + k];
+      $$("[data-h]", box).forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-h") === h); b.setAttribute("aria-pressed", b.getAttribute("data-h") === h); });
+      $$("[data-k]", box).forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-k") === k); b.setAttribute("aria-pressed", b.getAttribute("data-k") === k); });
+      var R = som([{ sku: it.s, q: n, p: it.p, v: it.v }]); inp.value = n;
+      $("#mk-p").textContent = eur(it.p); $("#mk-img").src = it.i; $("#mk-img").alt = it.n; $("#mk-meer").href = it.u;
+      $("#mk-tot").innerHTML = totHtml(R); $("#mk-veel").hidden = n <= 10;
+      $("#mk-add").setAttribute("data-lijst", it.s + ":" + n); $("#mk-po").href = P + "/prijsopgave/?lijst=" + it.s + ":" + n;
+    };
+    box.addEventListener("click", function (e) { var b = e.target.closest("[data-h],[data-k],[data-stap]"); if (!b) return; if (b.hasAttribute("data-h")) h = b.getAttribute("data-h"); else if (b.hasAttribute("data-k")) k = b.getAttribute("data-k"); else n = Math.max(1, n + +b.getAttribute("data-stap")); teken(); });
+    inp.addEventListener("change", function () { n = Math.min(999, Math.max(1, parseInt(inp.value, 10) || 1)); teken(); });
+    teken();
+  })();
+
   /* ---- korte aanvraag op lege offertelijst (27 nov 2026) ---- */
   var qk = $("#qkort"); if (qk) qk.addEventListener("submit", function () { try { if (window.umami && umami.track) umami.track("offerte-kort", { taal: LANG }); } catch (e) {} });
   /* ---- rem tegen scripts: formulier binnen 3 s na laden of met gevuld controleveld gaat niet weg en telt niet mee ---- */
@@ -582,7 +828,7 @@
     function lines() {
       if (!st.mast || !st.arm) return null;
       var k = st.kast === "LP-NX101" ? 2 : 1;
-      return [[st.mast, 1], [st.arm, 1], [st.kast, 1], [D.zek, k], [D.kop, k], [D.aard, 1]].filter(function (x) { return x[0] && D.items[x[0]]; });
+      return [[st.mast, 1], [st.arm, 1], [D.adap.indexOf(st.arm) >= 0 ? D.adapter : null, 1], [st.kast, 1], [D.zek, k], [D.kop, k], [D.aard, 1]].filter(function (x) { return x[0] && D.items[x[0]]; });
     }
     function draw() {
       $$(".lps-opt[data-mast]", box).forEach(function (b) { var on = b.getAttribute("data-mast") === st.mast; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
@@ -593,9 +839,11 @@
       if (!L) { wrap.innerHTML = '<p class="soft">' + esc(lab.kies || "") + "</p>"; tot.innerHTML = ""; ship.textContent = ""; buy.hidden = true; q.disabled = true; veel.hidden = true; return; }
       var sum = 0;
       wrap.innerHTML = '<table class="lps-tab">' + L.map(function (x) { var it = D.items[x[0]], line = it.p * x[1]; sum += line; return "<tr><td>" + x[1] + "&times;</td><td><a href=\"" + it.u + "\">" + esc(it.k) + "</a><small>" + esc(it.c) + "</small></td><td>" + eur(line) + "</td></tr>"; }).join("") + "</table>";
-      var disc = Math.round(sum * D.korting) / 100, per = Math.round((sum - disc) * 100) / 100, n = st.n;
+      var n = st.n, reg = function (m) { return som(L.map(function (x) { return { sku: x[0], q: x[1] * m, p: D.items[x[0]].p, v: D.items[x[0]].v }; })); };
+      var R1 = reg(1), R = reg(n), disc = R1.korting / 100, per = (R1.som - R1.korting) / 100;
       tot.innerHTML = "<div><span>" + esc(lab.sum) + "</span><s>" + eur(sum) + "</s></div><div class=\"k\"><span>" + esc(lab.korting) + "</span><b>&minus; " + eur(disc) + "</b></div><div class=\"p\"><span>" + esc(lab.per) + "</span><b>" + eur(per) + "</b></div>" + (n > 1 ? "<div class=\"t\"><span>" + n + " &times; " + esc(lab.tot) + "</span><b>" + eur(per * n) + "</b></div>" : "");
-      ship.textContent = (lab.ship || "").replace("{v}", eur(D.ship[String(ht())])).replace("{h}", ht());
+      ship.textContent = n > D.max ? "" : (lab.ship || "").replace("{v}", eur(R.ship / 100)).replace("{d}", verzendTekst(R)).replace("{t}", eur(R.ex / 100)).replace("{i}", eur(R.inc / 100));
+      var po = $("#lps-po"); if (po) { po.hidden = n > D.max; po.href = P + "/prijsopgave/?lijst=" + lijstCode(L.map(function (x) { return { sku: x[0], qty: x[1] * n }; })); }
       var many = n > D.max; veel.hidden = !many;
       var ids = L.map(function (x) { return VARIANTS[x[0]] ? VARIANTS[x[0]] + ":" + (x[1] * n) : null; });
       var ok = ids.every(Boolean) && !many;
